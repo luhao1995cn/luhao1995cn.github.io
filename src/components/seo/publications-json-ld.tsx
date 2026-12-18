@@ -1,10 +1,13 @@
-import { doctoralTheses, meetingAbstracts, peerReviewedArticles } from "@/data/publications";
-import { siteConfig } from "@/data/site";
+import { getData } from "@/i18n/data";
+import type { LocalizedProps } from "@/i18n/locale";
+import { absoluteUrl } from "@/lib/metadata";
 
-export function PublicationsJsonLd() {
+export function PublicationsJsonLd({ locale }: LocalizedProps) {
+  const { doctoralTheses, peerReviewedArticles, meetingAbstracts, education } = getData(locale);
+  const page = absoluteUrl(locale, "/publications/");
   const works = [...peerReviewedArticles, ...meetingAbstracts].map((article) => ({
     "@type": article.kind === "journal-article" ? "ScholarlyArticle" : "Article",
-    "@id": `${siteConfig.url}/publications/#${article.id}`,
+    "@id": `${page}#${article.id}`,
     headline: article.title,
     name: article.title,
     author: article.authors.split(", ").map((name) => ({ "@type": "Person", name })),
@@ -19,11 +22,11 @@ export function PublicationsJsonLd() {
     "@context": "https://schema.org",
     "@graph": [...works, ...doctoralTheses.map((thesis) => ({
       "@type": "Thesis",
-      "@id": `${siteConfig.url}/publications/#${thesis.id}`,
+      "@id": `${page}#${thesis.id}`,
       name: thesis.title,
       author: { "@type": "Person", name: thesis.authors },
       datePublished: String(thesis.year),
-      inSupportOf: "Doctorate in Natural Sciences (Physics)",
+      inSupportOf: education[0].title,
       sourceOrganization: { "@type": "CollegeOrUniversity", name: thesis.institution },
       url: thesis.doi,
       sameAs: thesis.doi,

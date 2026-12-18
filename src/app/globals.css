@@ -3168,3 +3168,126 @@ a.timeline-item:hover .timeline-arrow {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep the language links separate from the main navigation's active underline. */
+.site-header-inner { gap: clamp(14px, 2vw, 32px); }
+.desktop-nav { margin-left: auto; white-space: nowrap; }
+.language-switcher {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  font: 600 12px/1.2 var(--font-sans), system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.language-switcher a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  min-height: 40px;
+  color: #b7c1bf;
+  transition: color 180ms ease, transform 180ms ease;
+}
+.language-switcher a + a::before {
+  position: absolute;
+  left: 0;
+  height: 11px;
+  width: 1px;
+  background: var(--line-strong);
+  content: "";
+}
+.language-switcher a[aria-current] { color: var(--accent); }
+.language-switcher a:is(:hover, :focus-visible) { color: var(--accent); transform: translateY(-1px); }
+.language-switcher a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 5px; }
+.mobile-nav-panel { overflow-y: auto; height: calc(100dvh - 76px); gap: 20px; }
+.mobile-nav-panel .language-switcher { align-self: flex-start; margin-left: -10px; font-size: 15px; }
+.mobile-nav-panel .language-switcher a { min-width: 48px; min-height: 44px; }
+main [id], :target { scroll-margin-top: 92px; }
+
+@media (max-width: 1140px) {
+  .site-mark-copy small { display: none; }
+  .desktop-nav { gap: 14px; }
+}
+@media (max-width: 970px) {
+  .desktop-nav { display: none; }
+  .mobile-nav { display: block; }
+  .site-header-inner > .language-switcher { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .site-header-inner { gap: 8px; }
+  .mobile-nav-panel { height: calc(100dvh - 68px); padding-top: 12px; }
+  .mobile-nav-panel nav a { padding-block: 11px; }
+  .language-switcher a { padding-inline: 8px; }
+}
+@media (max-width: 359px) {
+  .site-mark { gap: 7px; }
+  .site-mark-symbol { width: 32px; height: 32px; }
+  .language-switcher a { padding-inline: 6px; }
+}
+
+html:lang(zh) {
+  --tracking-display: 0;
+  --tracking-heading: 0;
+  --word-spacing-display: normal;
+  --word-spacing-heading: normal;
+  --word-spacing-body: normal;
+  line-break: strict;
+}
+html:lang(zh) body {
+  font-family: var(--font-sans), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+html:lang(zh) :is(.eyebrow, .mono, .site-mark-copy small, .tag-list li, .mobile-nav-panel nav a, .cv-section h2, .hero-keyword-label) {
+  letter-spacing: 0.04em;
+}
+@media screen {
+  html:lang(zh) :is(.eyebrow, .hero-keyword-label, .tag-list li, .cv-section h2, .mono) { font-size: 12px; }
+  html:lang(zh) :is(h1, h2, h3, h4) { line-height: 1.32; text-wrap: pretty; }
+  html:lang(zh) .hero-copy h1 { font-size: clamp(40px, 5.25vw, 78px); line-height: 1.24; }
+  html:lang(zh) :is(.hero-intro, .page-intro, .section-description, .article-prose) { line-height: 1.9; }
+  html:lang(zh) :is(.desktop-nav a, .button-primary, .button-secondary) { font-size: 14px; }
+  html:lang(de) :is(h1, h2, h3) { line-height: 1.1; }
+  html:lang(de) .hero-copy h1 { font-size: clamp(38px, 5.15vw, 73px); line-height: 1.04; hyphens: manual; }
+  html:lang(de) .hero-keywords { grid-template-columns: 1fr; }
+  html:lang(de) :is(.page-header h1, .case-hero h1, article header h1) { font-size: clamp(34px, 5.5vw, 84px); }
+}
+html:lang(de) :is(main, footer) { overflow-wrap: anywhere; hyphens: auto; }
+html:lang(de) :is(.publication-copy, .cv-publications, a[href^="mailto:"], code, .katex) { hyphens: manual; }
+html:lang(de) .signal-topline { gap: 10px; letter-spacing: .06em; }
+html:lang(de) .signal-profile { max-width: calc(100% - 42px); }
+@media screen and (max-width: 900px) {
+  html:lang(de) .hero-copy h1 { font-size: clamp(33px, 10.8vw, 68px); }
+  html:lang(zh) .hero-copy h1 { font-size: clamp(36px, 11vw, 68px); }
+}
+@media screen and (max-width: 479px) {
+  html:lang(de) .hero-copy h1 { font-size: 10.6vw; }
+  html:lang(de) .signal-topline { font-size: 8px; left: 14px; right: 14px; }
+  html:lang(zh) .hero-copy h1 { font-size: 11.5vw; }
+}
+/* Legacy Markdown hero captions need room for long lines on narrow screens. */
+.article-prose [style*="height:350px"] { height: auto !important; min-height: 350px; }
+.article-prose [style*="height:350px"] > img { margin: 0; }
+.article-prose [style*="height:350px"] > [style*="display:flex"] {
+  position: relative !important;
+  min-height: 350px;
+  padding: clamp(18px, 5vw, 48px) !important;
+}
+.article-prose .katex { hyphens: none; overflow-wrap: normal; }
+.article-prose .katex:not(.katex-display > .katex) { max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+
+.site-header-inner:has(.mobile-nav-panel) > .language-switcher { visibility: hidden; }
+@media screen {
+  html:lang(en) :is(main, footer) :is(h1, h2, h3, h4) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  html:lang(en) .hero-copy h1 { hyphens: manual; }
+  .article-prose .katex:not(.katex-display > .katex) { display: inline-block; }
+}
+@media screen and (max-width: 480px) {
+  html:lang(en) :is(article header h1, .case-hero h1, .page-header h1) {
+    font-size: clamp(32px, 10.7vw, 48px);
+    line-height: 1.05;
+  }
+  html:lang(de) .button-row > a { padding-inline: 12px; font-size: 11px; }
+}

@@ -5,6 +5,7 @@
 
 @media print {
   :root {
+    color-scheme: only light !important;
     --ink: #111820;
     --muted: #39434d;
     --faint: #5f6972;
@@ -239,6 +240,7 @@
     text-decoration: none !important;
   }
 
+  .cv-section-education,
   .cv-section-abstracts {
     break-inside: avoid-page;
     page-break-inside: avoid;

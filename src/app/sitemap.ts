@@ -2,32 +2,28 @@ import type { MetadataRoute } from "next";
 import { insights } from "@/data/insights";
 import { researchCases } from "@/data/research-cases";
 import { siteConfig } from "@/data/site";
+import { locales } from "@/i18n/locale";
+import { absoluteUrl, alternateUrls } from "@/lib/metadata";
 
 export const dynamic = "force-static";
 
-const staticRoutes = ["", "/about", "/research", "/publications", "/experience", "/insights", "/cv", "/contact"];
+const staticRoutes = ["/", "/about/", "/research/", "/publications/", "/experience/", "/insights/", "/cv/", "/contact/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = staticRoutes.map((route, index) => ({
-    url: new URL(`${route || ""}/`, `${siteConfig.url}/`).toString(),
-    lastModified: new Date(siteConfig.lastUpdated),
-    changeFrequency: (index === 0 ? "monthly" : "yearly") as "monthly" | "yearly",
-    priority: index === 0 ? 1 : route === "/research" || route === "/publications" ? 0.9 : 0.7
-  }));
+  const routes = [
+    ...staticRoutes.map(path => ({
+      path, date: siteConfig.lastUpdated,
+      priority: path === "/" ? 1 : ["/research/", "/publications/"].includes(path) ? 0.9 : 0.7
+    })),
+    ...researchCases.map(study => ({ path: `/research/${study.slug}/`, date: siteConfig.lastUpdated, priority: 0.85 })),
+    ...insights.map(post => ({ path: `/insights/${post.slug}/`, date: post.date, priority: 0.65 }))
+  ];
 
-  const articlePages = insights.map((insight) => ({
-    url: `${siteConfig.url}/insights/${insight.slug}/`,
-    lastModified: new Date(insight.date),
-    changeFrequency: "yearly" as const,
-    priority: 0.65
-  }));
-
-  const researchPages = researchCases.map((study) => ({
-    url: `${siteConfig.url}/research/${study.slug}/`,
-    lastModified: new Date(siteConfig.lastUpdated),
-    changeFrequency: "yearly" as const,
-    priority: 0.85
-  }));
-
-  return [...staticPages, ...researchPages, ...articlePages];
+  return routes.flatMap(({ path, date, priority }) => locales.map(locale => ({
+    url: absoluteUrl(locale, path),
+    alternates: { languages: alternateUrls(path) },
+    lastModified: new Date(date),
+    changeFrequency: path === "/" ? "monthly" as const : "yearly" as const,
+    priority
+  })));
 }

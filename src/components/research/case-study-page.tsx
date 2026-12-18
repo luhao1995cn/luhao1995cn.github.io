@@ -1,8 +1,10 @@
+import { messages } from "@/i18n/messages";
+import { localPath, type LocalizedProps } from "@/i18n/locale";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
-import { researchCases } from "@/data/research-cases";
+import { getData } from "@/i18n/data";
 import { withBasePath } from "@/lib/paths";
 import type { ResearchCaseStudy } from "@/types/content";
 
@@ -20,30 +22,31 @@ function EvidenceLink({ href, children }: { href: string; children: React.ReactN
   return <Link href={href}>{children}</Link>;
 }
 
-export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
-  const otherStudies = researchCases.filter((item) => item.slug !== study.slug);
+export function CaseStudyPage({ study, locale }: LocalizedProps & { study: ResearchCaseStudy }) {
+  const t = messages[locale].study;
+  const otherStudies = getData(locale).researchCases.filter((item) => item.slug !== study.slug);
 
   return (
     <article className="case-study">
       <header className="case-hero shell">
         <Reveal>
-          <Link className="case-back-link" href="/research/">
-            <ArrowLeft aria-hidden="true" /> All research
+          <Link className="case-back-link" href={localPath(locale, "/research/")}>
+            <ArrowLeft aria-hidden="true" /> {t.all}
           </Link>
-          <p className="eyebrow">Case study {study.index} · {study.eyebrow}</p>
+          <p className="eyebrow">{t.caseLabel} {study.index} · {study.eyebrow}</p>
           <h1>{study.title}</h1>
           <p className="case-hero-summary">{study.summary}</p>
           <div className="case-meta">
             <div>
-              <span>Period</span>
+              <span>{t.period}</span>
               <strong>{study.period}</strong>
             </div>
             <div>
-              <span>Context</span>
+              <span>{t.context}</span>
               <strong>{study.organization}</strong>
             </div>
             <div>
-              <span>Evidence status</span>
+              <span>{t.status}</span>
               <strong>{study.status}</strong>
             </div>
           </div>
@@ -57,7 +60,7 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
             priority
             sizes="(max-width: 900px) 100vw, 82vw"
           />
-          <ul aria-label="Research topics">
+          <ul aria-label={t.topics}>
             {study.tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
         </Reveal>
@@ -65,7 +68,7 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
 
       <section className="section section-rule shell case-question">
         <Reveal>
-          <p className="eyebrow">Research question</p>
+          <p className="eyebrow">{t.question}</p>
           <h2>{study.question}</h2>
         </Reveal>
       </section>
@@ -75,10 +78,10 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
           <Reveal>
             <div className="case-section-heading">
               <div>
-                <p className="eyebrow">Experimental logic</p>
-                <h2>From controlled input to interpretable outcome.</h2>
+                <p className="eyebrow">{t.approach}</p>
+                <h2>{t.workflow}</h2>
               </div>
-              <p>The workflow is stated at the level supported by the public project and publication record.</p>
+              <p>{t.intro}</p>
             </div>
           </Reveal>
           <div className="case-workflow-grid">
@@ -97,8 +100,8 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
 
       <section className="section section-rule shell case-contribution-grid">
         <Reveal>
-          <p className="eyebrow">Contribution</p>
-          <h2>Work represented by this case.</h2>
+          <p className="eyebrow">{t.contribution}</p>
+          <h2>{t.work}</h2>
           <ul className="case-check-list">
             {study.contributions.map((item) => (
               <li key={item}><Check aria-hidden="true" /> <span>{item}</span></li>
@@ -106,7 +109,7 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
           </ul>
         </Reveal>
         <Reveal className="case-significance" delay={0.08}>
-          <p className="eyebrow">Why it matters</p>
+          <p className="eyebrow">{t.meaning}</p>
           <p>{study.significance}</p>
         </Reveal>
       </section>
@@ -117,8 +120,8 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
             <Reveal>
               <div className="case-section-heading">
                 <div>
-                  <p className="eyebrow">Original research images</p>
-                  <h2>Designed structure, observed outcome.</h2>
+                  <p className="eyebrow">{t.images}</p>
+                  <h2>{t.gallery}</h2>
                 </div>
               </div>
             </Reveal>
@@ -148,10 +151,10 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
           <Reveal>
             <div className="case-section-heading">
               <div>
-                <p className="eyebrow">Evidence</p>
-                <h2>Public records behind the narrative.</h2>
+                <p className="eyebrow">{t.evidence}</p>
+                <h2>{t.records}</h2>
               </div>
-              <p>Publication, thesis and research-note links are separated from the explanatory project text.</p>
+              <p>{t.recordsIntro}</p>
             </div>
           </Reveal>
           <div className="case-evidence-list">
@@ -171,7 +174,7 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
               return (
                 <Reveal key={`${item.label}-${item.title}`} delay={index * 0.05}>
                   {item.href ? (
-                    <EvidenceLink href={item.href}>{content}</EvidenceLink>
+                    <EvidenceLink href={localPath(locale, item.href)}>{content}</EvidenceLink>
                   ) : (
                     <div className="case-evidence-item">{content}</div>
                   )}
@@ -184,12 +187,12 @@ export function CaseStudyPage({ study }: { study: ResearchCaseStudy }) {
 
       <section className="section section-rule shell case-more">
         <Reveal>
-          <p className="eyebrow">More case studies</p>
-          <h2>Continue across the workflow.</h2>
+          <p className="eyebrow">{t.more}</p>
+          <h2>{t.continue}</h2>
         </Reveal>
         <div>
           {otherStudies.map((item) => (
-            <Link key={item.slug} href={`/research/${item.slug}/`}>
+            <Link key={item.slug} href={localPath(locale, `/research/${item.slug}/`)}>
               <span>{item.index}</span>
               <strong>{item.title}</strong>
               <ArrowUpRight aria-hidden="true" />

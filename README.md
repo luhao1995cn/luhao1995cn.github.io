@@ -1,14 +1,16 @@
 # Lu Hao — Academic Portfolio
 
+See [the multilingual maintenance guide](I18N.md) for static routes, translations, preview and article updates.
+
 Source for [luhao1995cn.github.io](https://luhao1995cn.github.io), an original, static-exported Next.js academic portfolio for Dr. Lu Hao's work in condensed-matter physics, functional oxides, thin films, MEMS, and infrared devices.
 
 This is an independent repository and deployment. The earlier `LuHao95CN/LuHao95CN.github.io` site remains untouched.
 
 ## What is included
 
-- Next.js 16, TypeScript, App Router, Tailwind CSS 4, and Framer Motion
+- Next.js 16, TypeScript, App Router, Tailwind CSS 4, and CSS animations
 - Home, About, Research, Publications, Experience, Insights, CV, and Contact pages
-- Eleven migrated research notes with legacy URL compatibility and KaTeX rendering
+- Fourteen research notes in English, Simplified Chinese and German with legacy URL compatibility and KaTeX rendering
 - Structured content files for profile, research, publications, experience, and navigation
 - Responsive navigation, accessible interactions, reduced-motion support, and print-ready web CV
 - Metadata, Open Graph image, JSON-LD, sitemap, robots, manifest, and custom 404 page
@@ -38,7 +40,7 @@ npm run typecheck     # TypeScript validation
 npm run build         # static export to out/
 npm run check:export  # validate routes and internal references in the export
 npm run check         # complete CI-equivalent verification
-npm run preview       # serve the generated out/ directory
+npm run preview       # serve out/ on http://127.0.0.1:4173
 ```
 
 ## Content architecture

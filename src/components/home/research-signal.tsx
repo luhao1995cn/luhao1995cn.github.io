@@ -1,20 +1,23 @@
+import { messages } from "@/i18n/messages";
+import { type LocalizedProps } from "@/i18n/locale";
 import Image from "next/image";
 import { withBasePath } from "@/lib/paths";
 
-export function ResearchSignal() {
+export function ResearchSignal({ locale }: LocalizedProps) {
+  const t = messages[locale].signal;
   return (
-    <div className="research-signal" aria-label="Research visual: microstructure and material-response signal">
+    <div className="research-signal" aria-label={t.label}>
       <Image
         src={withBasePath("/assets/site/hero-sem-microstructure-720.webp")}
-        alt="Scanning electron microscope view of a radial laser-written microstructure"
+        alt={t.alt}
         fill
         priority
         sizes="(max-width: 900px) 100vw, 48vw"
       />
       <div className="research-signal-shade" />
       <div className="signal-topline">
-        <span>MICRO / STRUCTURE</span>
-        <span className="signal-live"><i /> Research field</span>
+        <span>{t.structure}</span>
+        <span className="signal-live"><i /> {t.field}</span>
       </div>
       <div className="signal-plot" aria-hidden="true">
         <div className="signal-plot-axis">
@@ -36,20 +39,20 @@ export function ResearchSignal() {
         </svg>
       </div>
       <div className="signal-label">
-        <span>Material response</span>
-        <strong>Structure ↔ function</strong>
+        <span>{t.response}</span>
+        <strong>{t.functionLabel}</strong>
       </div>
       <div className="signal-profile">
         <Image
           src={withBasePath("/assets/site/profile-lu-hao-thumb.webp")}
           width={60}
           height={76}
-          alt="Portrait of Dr. Lu Hao"
+          alt={t.portrait}
         />
         <div>
-          <small>Researcher</small>
+          <small>{t.researcher}</small>
           <strong>Dr. Lu Hao</strong>
-          <span>Materials physics · Devices</span>
+          <span>{t.area}</span>
         </div>
       </div>
     </div>

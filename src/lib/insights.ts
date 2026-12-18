@@ -5,6 +5,9 @@ import { cache } from "react";
 import matter from "gray-matter";
 import { marked } from "marked";
 import sanitizeHtml from "sanitize-html";
+import { getData } from "@/i18n/data";
+import { language, localPath, type Locale } from "@/i18n/locale";
+import { alternateUrls } from "@/lib/metadata";
 import { insights } from "@/data/insights";
 import { siteConfig } from "@/data/site";
 import type { InsightMeta } from "@/types/content";
@@ -102,7 +105,7 @@ function protectMath(source: string) {
     restore(html: string) {
       return fragments.reduce(
         (restored, fragment, index) =>
-          restored.replaceAll(`INSIGHTMATHTOKEN${index}END`, fragment),
+          restored.replaceAll(`INSIGHTMATHTOKEN${index}END`, () => fragment),
         html
       );
     }
@@ -123,7 +126,7 @@ function secureNewWindowLinks(html: string) {
   );
 }
 
-async function renderMarkdown(source: string) {
+async function renderMarkdown(source: string, locale: Locale) {
   const protectedMath = protectMath(rewriteLegacyAssets(source));
   const parsed = await marked.parse(protectedMath.source, {
     async: false,
@@ -136,6 +139,15 @@ async function renderMarkdown(source: string) {
   );
 
   return sanitizeHtml(enhanced, {
+    transformTags: {
+      a(tagName, attribs) {
+        const href = attribs.href;
+        if (href?.startsWith("/") && !href.startsWith("//") && !href.startsWith(withBasePath("/assets/"))) {
+          attribs.href = withBasePath(localPath(locale, href));
+        }
+        return { tagName, attribs };
+      }
+    },
     allowedTags: [...sanitizeHtml.defaults.allowedTags, "img"],
     allowedAttributes: {
       "*": ["class", "style"],
@@ -177,20 +189,20 @@ async function renderMarkdown(source: string) {
   });
 }
 
-export function getInsightMeta(slug: string) {
-  return insights.find((insight) => insight.slug === slug) ?? null;
+export function getInsightMeta(slug: string, locale: Locale) {
+  return getData(locale).insights.find((insight) => insight.slug === slug) ?? null;
 }
 
 export function getInsightStaticParams() {
   return insights.map(({ slug }) => ({ slug }));
 }
 
-export const getInsightBySlug = cache(async (slug: string): Promise<InsightDocument | null> => {
-  const meta = getInsightMeta(slug);
+export const getInsightBySlug = cache(async (slug: string, locale: Locale): Promise<InsightDocument | null> => {
+  const meta = getInsightMeta(slug, locale);
 
   if (!meta) return null;
 
-  const sourcePath = path.join(postsDirectory, meta.sourceFile);
+  const sourcePath = path.join(postsDirectory, locale === "en" ? "" : locale, meta.sourceFile);
   const source = await readFile(sourcePath, "utf8");
   const parsed = matter(source);
   const frontMatter = parsed.data as LegacyFrontMatter;
@@ -201,13 +213,14 @@ export const getInsightBySlug = cache(async (slug: string): Promise<InsightDocum
 
   return {
     ...meta,
-    contentHtml: await renderMarkdown(parsed.content),
+    contentHtml: await renderMarkdown(parsed.content, locale),
     math: frontMatter.math === true || frontMatter.math === "true",
     sourceTitle: frontMatter.title.trim()
   };
 });
 
-export function getAdjacentInsights(slug: string) {
+export function getAdjacentInsights(slug: string, locale: Locale) {
+  const { insights } = getData(locale);
   const index = insights.findIndex((insight) => insight.slug === slug);
 
   if (index < 0) return { newer: null, older: null };
@@ -218,16 +231,16 @@ export function getAdjacentInsights(slug: string) {
   };
 }
 
-export function getInsightCanonicalPath(slug: string) {
-  return withBasePath(`/insights/${slug}/`);
+export function getInsightCanonicalPath(slug: string, locale: Locale) {
+  return withBasePath(localPath(locale, `/insights/${slug}/`));
 }
 
-export function getInsightAbsoluteUrl(slug: string) {
-  return new URL(getInsightCanonicalPath(slug), `${siteConfig.url.replace(/\/$/, "")}/`).toString();
+export function getInsightAbsoluteUrl(slug: string, locale: Locale) {
+  return new URL(getInsightCanonicalPath(slug, locale), `${siteConfig.url.replace(/\/$/, "")}/`).toString();
 }
 
-export function createInsightMetadata(meta: InsightMeta): Metadata {
-  const canonical = getInsightCanonicalPath(meta.slug);
+export function createInsightMetadata(meta: InsightMeta, locale: Locale): Metadata {
+  const canonical = getInsightAbsoluteUrl(meta.slug, locale);
   const image = withBasePath(meta.image ?? "/og-image.png");
   const imageAlt = meta.imageAlt ?? `${meta.title} — ${siteConfig.fullName}`;
 
@@ -235,10 +248,10 @@ export function createInsightMetadata(meta: InsightMeta): Metadata {
     title: meta.title,
     description: meta.excerpt,
     authors: [{ name: siteConfig.fullName, url: siteConfig.url }],
-    alternates: { canonical },
+    alternates: { canonical, languages: alternateUrls(`/insights/${meta.slug}/`) },
     openGraph: {
       type: "article",
-      locale: "en_US",
+      locale: language[locale].og,
       url: canonical,
       siteName: siteConfig.fullName,
       title: meta.title,

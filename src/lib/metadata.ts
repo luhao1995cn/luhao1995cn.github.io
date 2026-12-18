@@ -1,36 +1,48 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
+import { language, locales, localPath, type Locale } from "@/i18n/locale";
 import { withBasePath } from "@/lib/paths";
 
-type PageMetadataInput = {
+export type PageMetadataInput = {
+  locale: Locale;
   title: string;
   description: string;
   path: string;
   image?: string;
+  imageAlt?: string;
 };
 
+export function absoluteUrl(locale: Locale, path: string) {
+  return new URL(withBasePath(localPath(locale, path)), siteConfig.url).href;
+}
+
+export function alternateUrls(path: string) {
+  return {
+    ...Object.fromEntries(locales.map(locale => [language[locale].tag, absoluteUrl(locale, path)])),
+    "x-default": absoluteUrl("en", path)
+  };
+}
+
 export function createPageMetadata({
-  title,
-  description,
-  path,
-  image = "/og-image.png"
+  locale, title, description, path, image = "/og-image.png", imageAlt
 }: PageMetadataInput): Metadata {
-  const canonical = withBasePath(path);
-  const socialTitle = `${title} - ${siteConfig.name}`;
+  const canonical = absoluteUrl(locale, path);
+  const socialTitle = path === "/" ? title : `${title} - ${siteConfig.name}`;
   const socialImage = withBasePath(image);
 
   return {
-    title,
+    title: path === "/" ? { absolute: title } : title,
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages: alternateUrls(path) },
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale: language[locale].og,
+      alternateLocale: locales.filter(l => l !== locale).map(l => language[l].og),
       url: canonical,
       siteName: siteConfig.fullName,
       title: socialTitle,
       description,
-      images: [{ url: socialImage, width: 1200, height: 630, alt: socialTitle }]
+      images: [{ url: socialImage, alt: imageAlt ?? socialTitle }]
     },
     twitter: {
       card: "summary_large_image",

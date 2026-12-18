@@ -4,6 +4,7 @@ const configuredBasePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "")
 
 const nextConfig: NextConfig = {
   output: "export",
+  experimental: { globalNotFound: true },
   basePath: configuredBasePath,
   assetPrefix: configuredBasePath || undefined,
   trailingSlash: true,

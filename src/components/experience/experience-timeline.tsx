@@ -2,12 +2,14 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ExperienceItem } from "@/types/content";
 
-function TimelineContent({ item }: { item: ExperienceItem }) {
+type TimelineItem = ExperienceItem & { typeLabel: string };
+
+function TimelineContent({ item }: { item: TimelineItem }) {
   return (
     <>
       <div className="timeline-period">{item.period}</div>
       <div className="timeline-copy">
-        <span>{item.type}</span>
+        <span>{item.typeLabel}</span>
         <h3>{item.title}</h3>
         {item.organization ? <p className="timeline-organization">{item.organization}</p> : null}
         <p>{item.description}</p>
@@ -17,7 +19,7 @@ function TimelineContent({ item }: { item: ExperienceItem }) {
   );
 }
 
-export function ExperienceTimeline({ items }: { items: ExperienceItem[] }) {
+export function ExperienceTimeline({ items }: { items: TimelineItem[] }) {
   return (
     <div className="timeline-list">
       {items.map((item) => item.href ? (

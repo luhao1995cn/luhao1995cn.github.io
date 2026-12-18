@@ -4,11 +4,13 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation, siteConfig } from "@/data/site";
+import { siteConfig } from "@/data/site";
+import type { NavigationProps } from "./site-header";
+import { LanguageSwitcher } from "./language-switcher";
 
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function MobileNav() {
+export function MobileNav({ navigation, labels, locale }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -78,7 +80,7 @@ export function MobileNav() {
         type="button"
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        aria-label={open ? "Close navigation" : "Open navigation"}
+        aria-label={open ? labels.close : labels.open}
         onClick={() => {
           if (open) closeMenu(true);
           else setOpen(true);
@@ -93,10 +95,11 @@ export function MobileNav() {
             className="mobile-nav-panel"
             role="dialog"
             aria-modal="true"
-            aria-label="Site navigation"
+            aria-label={labels.menu}
             onKeyDown={handlePanelKeyDown}
           >
-            <nav aria-label="Mobile navigation">
+            <LanguageSwitcher locale={locale} label={labels.language} />
+            <nav aria-label={labels.mobile}>
               {navigation.map((item, index) => (
                 <Link
                   key={item.href}
