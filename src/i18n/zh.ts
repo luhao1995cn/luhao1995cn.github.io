@@ -124,6 +124,8 @@ export const zh: typeof en = {
     pendingIntro: "该文献的期刊信息尚待核实，暂未列入正式发表的论文。",
     patents: "专利与专利申请",
     patentIntro: "相关技术涉及功能薄膜、智能玻璃、光谱测试与红外探测器结构。",
+    patentApplication: "发明专利申请公布号",
+    utilityModel: "实用新型授权公告号",
     exchange: "学术交流",
     conferences: "口头报告与墙报",
     conferenceIntro: "这里选列了我在材料科学、光学和物理学国际会议上的部分报告与墙报。",

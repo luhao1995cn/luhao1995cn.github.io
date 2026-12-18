@@ -89,7 +89,7 @@ export type Patent = {
   id: string;
   authors: string;
   title: string;
-  identifier: string;
+  publicationNumber: `CN${number}${"A" | "U"}`;
 };
 
 export type DoctoralThesis = Omit<JournalArticle, "kind" | "journal"> & {

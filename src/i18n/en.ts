@@ -122,6 +122,8 @@ export const en = {
     pendingIntro: "This item is retained outside the formal publication list until complete journal metadata can be confirmed.",
     patents: "Patents",
     patentIntro: "Patent and application records related to functional films, smart glass, spectroscopy and infrared detector structures.",
+    patentApplication: "Published patent application",
+    utilityModel: "Utility model grant",
     exchange: "Academic exchange",
     conferences: "Conference contributions",
     conferenceIntro: "Selected oral and poster contributions at international materials, optics and physics meetings.",

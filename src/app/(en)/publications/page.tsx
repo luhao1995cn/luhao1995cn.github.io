@@ -112,9 +112,18 @@ export default async function PublicationsPage({ params }: PageProps) {
           <div className="patent-grid">
             {patents.map((patent, index) => (
               <Reveal key={patent.id} delay={index * 0.05}>
-                <article className="patent-card">
+                <article id={patent.id} className="patent-card">
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p className="patent-id">{patent.identifier}</p>
+                  <p className="patent-id">
+                    {patent.publicationNumber.endsWith("U") ? t.utilityModel : t.patentApplication}{" "}
+                    <a
+                      href={`https://patents.google.com/patent/${patent.publicationNumber}/zh`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {patent.publicationNumber} <ExternalLink size={10} aria-hidden="true" />
+                    </a>
+                  </p>
                   <h3>{patent.title}</h3>
                   <p>{patent.authors}</p>
                 </article>

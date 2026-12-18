@@ -68,7 +68,6 @@ For a project repository rather than the root user site, set `NEXT_PUBLIC_BASE_P
 
 ## Information still needed from the owner
 
-- Independent public records or PDFs for the listed patent claims
 - Confirmation of the two DPG Spring Meeting entries currently labeled 2024
 - Confirmation of the incomplete Ru-doped VO₂ publication record
 - Preferred licensing/provenance notes for personal and laboratory images

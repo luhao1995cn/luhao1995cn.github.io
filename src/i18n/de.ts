@@ -124,6 +124,8 @@ export const de: typeof en = {
     pendingIntro: "Die Angaben zur Zeitschrift sind noch nicht vollständig bestätigt. Daher ist dieser Beitrag in der Liste der Fachartikel noch nicht enthalten.",
     patents: "Patente und Patentanmeldungen",
     patentIntro: "Die Arbeiten betreffen funktionelle Schichten, intelligentes Glas, spektroskopische Messverfahren und den Aufbau von Infrarotdetektoren.",
+    patentApplication: "Offenlegungsschrift",
+    utilityModel: "Gebrauchsmusterschrift",
     exchange: "Wissenschaftlicher Austausch",
     conferences: "Vorträge und Poster",
     conferenceIntro: "Ausgewählte Beiträge zu internationalen Tagungen in Materialwissenschaft, Optik und Physik.",

@@ -1642,9 +1642,22 @@ a.timeline-item:hover .timeline-arrow {
 .patent-card .patent-id {
   margin: 88px 0 18px;
   color: var(--accent);
-  font: 9px var(--font-mono), monospace;
+  font: 10px/1.7 var(--font-mono), monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.patent-id a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+  text-underline-offset: 0.25em;
+}
+
+.patent-id a:hover,
+.patent-id a:focus-visible {
+  text-decoration: underline;
 }
 
 .patent-card h3 {

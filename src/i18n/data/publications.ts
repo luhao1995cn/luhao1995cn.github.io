@@ -51,10 +51,7 @@ export function getPublications(locale: Locale): typeof publications {
     })),
     patents: publications.patents.map(item => ({
       ...item,
-      title: required(patentTitles, item.id),
-      identifier: item.identifier
-        .replace("China patent application", t("中国专利申请", "Chinesische Patentanmeldung"))
-        .replace("China patent", t("中国专利", "Chinesisches Patent"))
+      title: required(patentTitles, item.id)
     }))
   };
 }

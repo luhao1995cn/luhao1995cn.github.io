@@ -25,6 +25,14 @@ async function slugs(source) {
 
 const studies = await slugs("research-cases");
 const notes = await slugs("insights");
+const publications = await readFile("src/data/publications.ts", "utf8");
+const patentNumbers = [...publications.matchAll(/\bpublicationNumber:\s*"([^"]+)"/g)].map(match => match[1]);
+if (!patentNumbers.length || new Set(patentNumbers).size !== patentNumbers.length) {
+  failures.push("Missing or duplicate patent publication numbers");
+}
+for (const number of patentNumbers) {
+  if (!/^CN\d{9}[AU]$/.test(number)) failures.push(`Invalid patent publication number: ${number}`);
+}
 const routes = [
   "/", "/about/", "/research/", "/publications/", "/experience/", "/insights/", "/cv/", "/contact/",
   ...studies.map(slug => `/research/${slug}/`),
@@ -141,6 +149,18 @@ for (const file of htmlFiles) {
   }
 
   if (!errorPage) checkReference(checkMetadata(html, file, locale, route));
+  if (route === "/publications/") {
+    const cards = [...html.matchAll(/<article\b[^>]*class="patent-card"[^>]*>([\s\S]*?)<\/article>/g)];
+    if (cards.length !== patentNumbers.length) failures.push(`${file}: unexpected patent count`);
+    patentNumbers.forEach((number, index) => {
+      const card = cards[index]?.[1] ?? "";
+      const link = card.match(/(<a\b[^>]*>)([\s\S]*?)<\/a>/);
+      const label = link?.[2].replace(/<[^>]*>/g, "").trim();
+      if (label !== number || attributes(link[1]).href !== `https://patents.google.com/patent/${number}/zh`) {
+        failures.push(`${file}: missing or incorrect patent citation for ${number}`);
+      }
+    });
+  }
   const languageLinks = new Set();
   for (const [tag] of html.matchAll(/<[a-z][^>]*\s(?:href|src)="[^"]*"[^>]*>/gi)) {
     const { href, src, hreflang } = attributes(tag);

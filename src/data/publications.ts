@@ -130,33 +130,33 @@ export const patents: Patent[] = [
       "Yunbin He, Hao Lu, Mingkai Li, Xinru Wang, Pai Li, Hao Li, Gang Chang, Yinmei Lu, Qingfeng Zhang and Junnian Chen",
     title:
       "Preparation method of RuₓV₁₋ₓO₂ alloy semiconductor film material and its application in the field of smart glass",
-    identifier: "China patent ZL201910864716.9"
+    publicationNumber: "CN110467230A"
   },
   {
     id: "patent-variable-temperature-holder",
     authors:
       "Yunbin He, Liangshuang Miao, Mingkai Li, Pai Li, Xin Tao, Hao Lu, Hao Li, Fengxin Liu and Yiwen Chen",
     title: "In-situ variable-temperature ultraviolet–visible–infrared spectroscopy test sample holder",
-    identifier: "China patent ZL201821573033.5"
+    publicationNumber: "CN208888121U"
   },
   {
     id: "patent-vo2-alloy",
     authors:
       "Yunbin He, Xinru Wang, Pai Li, Hao Lu, Mingkai Li, Hao Li, Jian Chen, Yinmei Lu and Gang Chang",
     title: "VO₂ alloy semiconductor film and one kind of preparation and application",
-    identifier: "China patent application 202010851070.3"
+    publicationNumber: "CN111926304A"
   },
   {
     id: "patent-dual-mode-infrared",
     authors: "Li Huang, Hao Lu, et al.",
     title: "Dual-mode uncooled infrared detector thermal layer structure and its preparation method",
-    identifier: "China patent ZL113380916 A"
+    publicationNumber: "CN113380916A"
   },
   {
     id: "patent-v2o5-sandwich",
     authors: "Li Huang, Hao Lu, et al.",
     title: "Sandwich structure of vanadium pentoxide thermal film and its preparation method",
-    identifier: "China patent ZL113114596 A"
+    publicationNumber: "CN113174596A"
   }
 ];
 
