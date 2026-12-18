@@ -1,36 +1,36 @@
 ---
 layout: post
 title: |
-  微测辐射热计入门：MEMS 核心参数、TCR 与 NETD 推导及 VO₂ 热滞对红外图像的影响
+  微测辐射热计入门——从 TCR、NETD 到 VO₂ 热滞回对成像的影响
 math: true
 ---
 
 <div class="post-date">2026 年 2 月 18 日</div>
 
-  <p>我常听人把非制冷红外成像系统说成“能在室温下工作的热像仪”。要理解其工作原理，还得从像元入手。微测辐射热计的每个像元都是一个<strong>热电耦合换能器</strong>。只要写出几条最基本的方程，大多数性能指标之间的制约关系就一目了然。</p>
+  <p>人们常把非制冷红外热像仪描述成“能在室温下工作的热像仪”。要弄清它的灵敏度和响应速度为何相互制约，可以从单个像元入手。微测辐射热计的每个像元都是一个<strong>热–电耦合换能器</strong>，用几条基本方程就能描述它的工作过程。</p>
 
-  <p>本文从 <strong>MEMS 核心参数</strong>出发，推导响应率、时间常数和噪声等效温差（NETD）等关键关系，再讨论采用<strong>具有热滞效应的 VO₂</strong> 作为热敏电阻材料会产生哪些影响，以及这些影响可能如何体现在图像中。</p>
+  <p>本文从微机电系统（MEMS）的<strong>关键热学参数</strong>出发，推导像元的响应率、时间常数和噪声等效温差（NETD），再讨论用 VO₂ 制备热敏电阻时，<strong>VO₂ 的热滞回</strong>会如何影响像元响应和红外图像。</p>
 
   <hr>
 
-  <h3>1）微测辐射热计像元的三个工作环节</h3>
-  <p>一个微测辐射热计像元的工作过程可分为三步。</p>
+  <h3>1）像元如何将红外辐射转化为电信号？</h3>
+  <p>微测辐射热计像元的工作过程可分为三步。</p>
   <ol>
-    <li>在目标波段内<strong>吸收红外辐射功率</strong></li>
-    <li>将吸收的功率转化为<strong>温升</strong></li>
-    <li>通过热敏电阻将温升转化为<strong>电信号</strong></li>
+    <li>在目标波段内<strong>吸收红外辐射</strong>。</li>
+    <li>吸收的能量使像元<strong>升温</strong>。</li>
+    <li>通过热敏电阻将温升转化为<strong>电信号</strong>。</li>
   </ol>
-  <p>因此，可以从三个方面调节像元的响应。</p>
+  <p>这三个环节分别受以下参数影响。</p>
   <ul>
-    <li>光学方面取决于吸收效率 \(\eta\)</li>
-    <li>热学方面取决于热导 \(G_{th}\) 和热容 \(C_{th}\)</li>
-    <li>电学方面取决于电阻 \(R\) 和电阻温度系数（TCR）\(\alpha = \frac{1}{R}\frac{dR}{dT}\)</li>
+    <li>光学参数包括吸收效率 \(\eta\)。</li>
+    <li>热学参数包括热导 \(G_{th}\) 和热容 \(C_{th}\)。</li>
+    <li>电学参数包括电阻 \(R\) 和电阻温度系数（TCR）\(\alpha = \frac{1}{R}\frac{dR}{dT}\)。</li>
   </ul>
 
   <hr>
 
-  <h3>2）MEMS 核心热学参数及其作用</h3>
-  <h4>2.1 热平衡（一阶系统）</h4>
+  <h3>2）MEMS 结构的关键热学参数</h3>
+  <h4>2.1 一阶热平衡方程</h4>
   <p>设 \(\Delta T(t) = T(t) - T_0\) 为像元相对于衬底的温升。</p>
   <div class="formula-block">
     \[ C_{th}\frac{d(\Delta T)}{dt} + G_{th}\Delta T = P_{abs}(t) \]
@@ -49,16 +49,16 @@ math: true
   <div class="formula-block">
     \[ \tau = \frac{C_{th}}{G_{th}} \]
   </div>
-  <p>由此可见，设计时需要权衡以下因素。</p>
+  <p>设计像元时，需要兼顾灵敏度和响应速度。</p>
   <ul>
     <li>降低 \(G_{th}\) 可提高灵敏度，但也会减慢响应速度。</li>
     <li>降低 \(C_{th}\) 可加快响应，但其下限受机械性能和制备工艺限制。</li>
   </ul>
-  <p>要实现较高的帧率，就必须让 \(\tau\) 保持较小的数值，因此不能一味降低 \(G_{th}\)。</p>
+  <p>帧率越高，对热时间常数 \(\tau\) 的要求就越严格，因而不能一味降低 \(G_{th}\)。</p>
 
   <hr>
 
-  <h3>3）热电转换中 TCR 的作用</h3>
+  <h3>3）TCR 如何影响电阻对温度变化的响应？</h3>
   <p>电阻温度系数（TCR）定义为</p>
   <div class="formula-block">
     \[ \alpha = \frac{1}{R}\frac{dR}{dT} \]
@@ -71,11 +71,11 @@ math: true
   <div class="formula-block">
     \[ \Delta R = \alpha R \frac{\eta P_{in}}{G_{th}} \]
   </div>
-  <p>因此，\(\alpha\) 直接决定温度变化能转化为多大的电信号变化。它<strong>不会改变</strong>热学模型本身，\(G_{th}\)、\(C_{th}\) 和 \(\tau\) 仍由 MEMS 结构决定。</p>
+  <p>温升相同时，\(\alpha\) 的绝对值越大，电阻的相对变化幅度越大。在这个模型中，TCR <strong>不改变像元的固有热学特性</strong>。\(G_{th}\)、\(C_{th}\) 和 \(\tau\) 仍由 MEMS 结构决定。</p>
 
   <hr>
 
-  <h3>4）简单读出电路的响应率及电热反馈的影响</h3>
+  <h3>4）读出电路的电压响应率与电热反馈</h3>
   <p>以一种常见的简化偏置电路为例。</p>
   <ul>
     <li>偏置电压 \(V_b\)</li>
@@ -96,7 +96,7 @@ math: true
     \[ \delta V_{out} = R_L\,\delta I \]
   </div>
   <p>忽略偏置引起的自热反馈时，直接代入 \(\delta T = \delta P_{abs}/G_{th}\) 即可得到电压响应率 \(S_v = \left|\frac{dV_{out}}{dP_{abs}}\right|\)，其大小与 \(|\alpha|/G_{th}\) 成正比。</p>
-  <p>实际像元中，偏置功率 \(P_b\) 会使像元发热，从而产生<strong>电热反馈（ETF）</strong>。要在模型中计入这一效应，可以将 \(G_{th}\) 替换为<strong>有效热导</strong>。</p>
+  <p>实际工作时，像元因偏置功率 \(P_b\) 而发热，温升又会改变电阻和偏置功率，由此形成<strong>电热反馈（ETF）</strong>。在模型中，可以用<strong>有效热导</strong>代替 \(G_{th}\) 来描述这一效应。</p>
   <div class="formula-block">
     \[ G_{eff} = G_{th} - \frac{dP_b}{dT} \]
   </div>
@@ -108,7 +108,7 @@ math: true
   <div class="formula-block">
     \[ \frac{dP_b}{dT} = \alpha P_b\frac{R_L - R}{R+R_L} \]
   </div>
-  <p>因此，有</p>
+  <p>代入有效热导的表达式，得到</p>
   <div class="formula-block">
     \[ G_{eff} = G_{th} - \alpha P_b\frac{R_L - R}{R+R_L} \]
   </div>
@@ -118,14 +118,14 @@ math: true
   </div>
   <p>这里有两点值得注意。</p>
   <ul>
-    <li>增大 \(|\alpha|\) 可直接提高响应率。</li>
+    <li>其他条件不变时，增大 \(|\alpha|\) 可直接提高电压响应率。</li>
     <li>\(\alpha\) 还会通过 \(G_{eff}\) 影响像元的<strong>稳定性</strong>。当 \(G_{eff}\) 接近 0 时，像元可能出现热失稳，响应发生突跳。</li>
   </ul>
 
   <hr>
 
-  <h3>5）从 NETD 的简要推导看 \(\alpha\) 在哪些条件下能改善性能</h3>
-  <p>噪声等效温差（NETD）是指使信噪比 SNR = 1 所需的被测场景温度变化量。</p>
+  <h3>5）推导 NETD，分析 \(\alpha\) 对温度分辨能力的影响</h3>
+  <p>噪声等效温差（NETD）是指使输出信噪比（SNR）等于 1 的场景温差。</p>
   <p>先用链式法则将场景温度与输出电压联系起来。</p>
   <div class="formula-block">
     \[ \frac{dV_{out}}{dT_{scene}} = \frac{dV_{out}}{dP_{abs}} \cdot \frac{dP_{abs}}{dT_{scene}} = S_v \cdot \eta \frac{dP_{in}}{dT_{scene}} \]
@@ -134,21 +134,21 @@ math: true
   <div class="formula-block">
     \[ NETD = \frac{v_n}{\eta\, S_v \left|\frac{dP_{in}}{dT_{scene}}\right|} \]
   </div>
-  <p>关键在于如何对 \(v_n\) 建模。我认为将噪声分为以下两类最便于理解。</p>
+  <p>如何计算输出电压噪声 \(v_n\)？按噪声与响应率的关系，可以将噪声分为两类。</p>
 
-  <h4>5.1 A 类：输出电压噪声（不随 \(S_v\) 成比例变化）</h4>
-  <p>这类噪声已存在于电路输出端，例如放大器或读出电路的电压噪声、约翰逊噪声和 1/f 噪声。在带宽 \(B\) 内积分可得</p>
+  <h4>5.1 A 类噪声（与 \(S_v\) 不成正比的输出电压噪声）</h4>
+  <p>这类噪声包括放大器和读出电路的电压噪声、约翰逊噪声和 1/f 噪声。将相应的噪声功率谱密度在带宽 \(B\) 内积分，得到</p>
   <div class="formula-block">
     \[ v_{A}^2 = \int_0^B v_{out,0}^2(f)\,df \]
   </div>
-  <p>它们对 NETD 的贡献满足以下比例关系。</p>
+  <p>这类噪声对 NETD 的贡献为</p>
   <div class="formula-block">
     \[ NETD_A \propto \frac{1}{S_v} \propto \frac{|G_{eff}|}{|\alpha|} \]
   </div>
   <p>在这种情况下，<strong>增大 \(|\alpha|\)</strong> 确实有助于降低 NETD。</p>
 
-  <h4>5.2 B 类：输入功率噪声（以热输入端噪声等效功率 NEP 表示）</h4>
-  <p>这类噪声源于功率涨落，经 \(S_v\) 转化为输出电压噪声，典型例子包括热涨落噪声（TFN）和光子噪声。相应的输出电压噪声功率谱密度为 \(S_v^2 NEP_{in}^2(f)\)，因此有</p>
+  <h4>5.2 B 类噪声（折算到输入端的功率噪声）</h4>
+  <p>热涨落噪声（TFN）和光子噪声都源于功率涨落，可用热输入端的噪声等效功率（NEP）描述。通过电压响应率 \(S_v\) 将其换算到输出端，得到电压噪声功率谱密度 \(S_v^2 NEP_{in}^2(f)\)。在带宽内积分，得到</p>
   <div class="formula-block">
     \[ v_{B}^2 = S_v^2 \int_0^B NEP_{in}^2(f)\,df \]
   </div>
@@ -156,62 +156,62 @@ math: true
   <div class="formula-block">
     \[ NETD_B = \frac{\sqrt{\int_0^B NEP_{in}^2(f)\,df}}{\eta\left|\frac{dP_{in}}{dT_{scene}}\right|} \]
   </div>
-  <p><strong>关于 \(\alpha\) 的关键结论是</strong>，当 B 类噪声占主导时，NETD <strong>几乎与 \(\alpha\) 无关</strong>。</p>
+  <p>当<strong>B 类噪声占主导</strong>时，改变 \(\alpha\) <strong>对 NETD 的影响很小</strong>。此时，即使增大 \(\alpha\) 的绝对值来提高响应率，信号和噪声也会按相同比例放大。</p>
   <p>热涨落噪声常用下式表示。</p>
   <div class="formula-block">
     \[ NEP_{TFN} = \sqrt{4 k_B T^2 G_{th}} \]
   </div>
-  <p>热涨落噪声由此给出了一个下限，仅靠调节 \(\alpha\) 无法突破这一下限。</p>
+  <p>因此，热涨落噪声限定了 NETD 的下限，单靠调节 \(\alpha\) 无法突破这一下限。</p>
 
-  <h4>5.3 两类噪声的合并表达式</h4>
+  <h4>5.3 两类噪声对 NETD 的共同贡献</h4>
   <div class="formula-block">
     \[ NETD^2 = \frac{\int_0^B v_{out,0}^2(f)\,df}{\eta^2 S_v^2\left(\frac{dP_{in}}{dT_{scene}}\right)^2} + \frac{\int_0^B NEP_{in}^2(f)\,df}{\eta^2\left(\frac{dP_{in}}{dT_{scene}}\right)^2} \]
   </div>
-  <p>仅第一项含有 \(1/S_v^2\)，因此只有这一项会直接受益于 \(|\alpha|\) 的增大。</p>
+  <p>只有第一项含有 \(1/S_v^2\)。因此，增大 \(|\alpha|\) 只能直接降低第一项对 NETD 的贡献。</p>
 
   <hr>
 
   <h3>6）非制冷探测器也需要温控吗？</h3>
-  <p>微测辐射热计焦平面阵列（FPA）之所以称为“非制冷”，是因为无需将其冷却至深低温。实际系统中仍可能采用片上温度传感与补偿模型、定期校准，必要时还可通过热电制冷器（TEC）等方式小幅调节温度，使其保持稳定。</p>
+  <p>微测辐射热计焦平面阵列（FPA）无需冷却到深低温即可工作，因而称为“非制冷”探测器。为减小温度漂移的影响，实际系统仍可能利用片上温度传感器和补偿模型进行校正，并定期标定。必要时还可用热电制冷器（TEC）小幅调节工作温度，使其保持稳定。</p>
 
   <hr>
 
-  <h3>7）采用具有热滞效应的 VO₂ 热敏电阻会怎样？</h3>
-  <p>VO₂ 的吸引力在于，金属–绝缘体相变附近的 \(R(T)\) 曲线可能十分陡峭，意味着有效 \(|\alpha|\) 可能很大。困难在于 VO₂ 通常存在<strong>热滞效应</strong>。</p>
-  <p>从数学上说，单值函数 \(R = R(T)\) 已不足以描述这一关系，还需区分升温和降温分支。</p>
+  <h3>7）VO₂ 热敏电阻的热滞回如何影响成像？</h3>
+  <p>在金属–绝缘体相变附近，VO₂ 的 \(R(T)\) 曲线可能非常陡峭，有效 \(|\alpha|\) 也就可能很大。这一特性有利于提高响应率，但 VO₂ 通常还存在<strong>热滞回</strong>。</p>
+  <p>在滞回区内，同一温度在升温和降温过程中可能对应不同的电阻值。单值函数 \(R = R(T)\) 因而不足以描述电阻与温度的关系，还需区分升温和降温分支。</p>
   <div class="formula-block">
     \[ R = R(T,\text{branch}),\quad \alpha = \alpha(T,\text{branch}) \]
   </div>
 
   <h4>7.1 对像元参数的影响</h4>
   <ul>
-    <li><strong>响应率取决于热历史。</strong>升温与降温分支上的 \(S_v\) 不同。</li>
-    <li><strong>相变附近的线性关系失效。</strong>很小的 \(\Delta T\) 也可能引起响应突跳。</li>
-    <li><strong>有效热响应的动态特性可能改变。</strong>类似潜热的效应会增大 \(C_{eff}\)，进而增大 \(\tau\)。</li>
-    <li><strong>电热反馈导致失稳的风险升高。</strong>较大的 \(|\alpha|\) 会使 \(G_{eff}\) 接近失稳条件。</li>
+    <li><strong>响应率取决于热历史。</strong>在同一温度下，升温和降温分支上的 \(S_v\) 可能不同。</li>
+    <li><strong>相变附近的线性近似可能失效。</strong>即使 \(\Delta T\) 很小，响应也可能发生突跳。</li>
+    <li><strong>热响应可能变慢。</strong>类似于相变潜热的效应会增大有效热容 \(C_{eff}\)，从而延长热时间常数 \(\tau\)。</li>
+    <li><strong>电热反馈可能导致失稳。</strong>在一定的偏置条件下，较大的 \(|\alpha|\) 会使 \(G_{eff}\) 趋近于零，增加热失稳的风险。</li>
   </ul>
 
   <h4>7.2 对噪声的影响</h4>
-  <p>相变附近，薄膜的 1/f 噪声可能增强，也可能出现随机电报噪声（RTN）。各像元的 \(T_c\) 和热滞宽度也可能存在差异，进而加剧固定图样噪声（FPN）。</p>
+  <p>在相变附近，薄膜的 1/f 噪声可能增强，也可能出现随机电报噪声（RTN）。像元之间的相变温度 \(T_c\) 和热滞回宽度若存在差异，还可能加剧固定图样噪声（FPN）。</p>
 
   <h4>7.3 图像中可能出现的现象</h4>
-  <p><strong>（1）残影或“热记忆”。</strong>画面中的明亮手形残影比单纯按热扩散模型预测的持续时间更长。</p>
-  <p><strong>（2）闪烁斑点（相畴切换）。</strong>在 VO₂ 相变附近，零星像元在两个亮度等级之间来回跳变。</p>
-  <p><strong>（3）灰度分层。</strong>原本平滑的灰度过渡呈现出阶梯状的分区。</p>
-  <p><strong>（4）辐射测量结果取决于温度变化方向。</strong>系统升温和降温时，同一场景呈现出不同的图像。</p>
-  <p><strong>（5）固定图样噪声随温度变化。</strong>图像中不均匀分布的图样会随环境温度显著改变。</p>
+  <p><strong>（1）残影或“热记忆”。</strong>例如，手移开后，画面中仍留有明亮的手形残影，持续时间比简单热扩散模型的预测值更长。</p>
+  <p><strong>（2）闪烁斑点。</strong>在 VO₂ 相变附近，相畴切换可能使个别像元在两个亮度等级之间反复跳变。</p>
+  <p><strong>（3）灰度分层。</strong>原本连续的灰度过渡变成阶梯状。</p>
+  <p><strong>（4）辐射测量结果与升降温过程有关。</strong>对同一场景成像时，系统在升温和降温过程中得到的图像可能不同。</p>
+  <p><strong>（5）固定图样噪声随温度变化。</strong>环境温度改变时，图像中明暗不均的图样也会明显改变。</p>
 
-  <h4>7.4 VO₂ 的热滞效应何时能成为优势？</h4>
-  <p>对于事件或阈值检测、对比度增强以及神经形态传感等应用，VO₂ 的非线性和记忆效应可能恰好是所需的特性。</p>
+  <h4>7.4 哪些应用可以利用 VO₂ 的热滞回？</h4>
+  <p>在事件检测、阈值检测、对比度增强和神经形态传感等应用中，可以考虑利用 VO₂ 的非线性响应和记忆效应。</p>
 
   <hr>
 
-  <h3>8）我在分析像元性能时关注的几个要点</h3>
+  <h3>8）分析像元性能时，我关注的几个要点</h3>
   <ul>
-    <li><strong>MEMS 结构的热学特性</strong>决定温升 \(\Delta T = P_{abs}/G_{th}\) 和时间常数 \(\tau = C_{th}/G_{th}\)。</li>
-    <li><strong>热敏电阻</strong>决定 \(\Delta R = \alpha R \Delta T\)，进而影响响应率。</li>
-    <li>只有在输出电压噪声占主导时，才能通过<strong>调节 \(\alpha\) 改善 NETD</strong>。</li>
-    <li><strong>VO₂ 的热滞效应</strong>会使像元表现出依赖热历史的非线性响应。</li>
+    <li><strong>MEMS 结构的热学特性</strong>决定稳态温升 \(\Delta T = P_{abs}/G_{th}\) 和热时间常数 \(\tau = C_{th}/G_{th}\)。</li>
+    <li><strong>热敏电阻</strong>将温升转化为电阻变化 \(\Delta R = \alpha R \Delta T\)，进而影响电压响应率。</li>
+    <li>当输出电压噪声占主导时，<strong>增大 \(\alpha\) 的绝对值有助于降低 NETD</strong>。</li>
+    <li><strong>VO₂ 的热滞回</strong>使像元响应具有非线性，并取决于此前的升降温过程。</li>
   </ul>
 
   <hr>

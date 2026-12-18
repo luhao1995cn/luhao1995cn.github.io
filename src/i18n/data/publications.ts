@@ -13,30 +13,30 @@ export function getPublications(locale: Locale): typeof publications {
     return {
       ...article,
       details: article.details?.replace("Meeting abstract", t("会议摘要", "Tagungsabstract")),
-      verificationNote: t("该会议摘要由美国电化学学会（ECS）出版。", "Tagungsabstract, veröffentlicht von The Electrochemical Society.")
+      verificationNote: t("该会议摘要由美国电化学学会（ECS）出版。", "Die Electrochemical Society (ECS) veröffentlichte den Beitrag als Tagungsabstract.")
     };
   });
 
   const patentTitles: Record<string, string> = {
     "patent-ruvo2-smart-glass": t(
-      "RuₓV₁₋ₓO₂ 合金半导体薄膜材料的制备方法及其在智能玻璃领域的应用",
-      "Verfahren zur Herstellung von Halbleiterdünnschichten aus einer RuₓV₁₋ₓO₂-Legierung und deren Anwendung in intelligentem Glas"
+      "相变温度可调的 RuₓV₁₋ₓO₂ 合金半导体薄膜材料、制备方法及其在智能窗中的应用",
+      "Halbleiterdünnschichten aus einer RuₓV₁₋ₓO₂-Legierung mit einstellbarer Phasenübergangstemperatur, ihre Herstellung und Anwendung in intelligenten Fenstern"
     ),
     "patent-variable-temperature-holder": t(
-      "原位变温紫外–可见–红外光谱测试样品架",
-      "Probenhalter für die temperaturabhängige In-situ-UV/Vis/IR-Spektroskopie"
+      "原位变温紫外可见红外光谱测试样品架",
+      "Probenhalter für die In-situ-UV/Vis/IR-Spektroskopie bei variabler Temperatur"
     ),
     "patent-vo2-alloy": t(
-      "一种 VO₂ 合金半导体薄膜及其制备方法与应用",
-      "Halbleiterschicht aus einer VO₂-Legierung, ihre Herstellung und Anwendung"
+      "一种 VO₂ 合金半导体薄膜及制备方法和应用",
+      "Halbleiterdünnschicht aus einer VO₂-Legierung, ihre Herstellung und Anwendung"
     ),
     "patent-dual-mode-infrared": t(
-      "一种双模非制冷红外探测器热层结构及其制备方法",
-      "Aufbau und Herstellung einer thermischen Schicht für einen ungekühlten Infrarotdetektor mit zwei Betriebsarten"
+      "双模式非制冷红外探测器热敏层结构及其制备方法",
+      "Aufbau und Herstellung einer temperaturempfindlichen Schicht für ungekühlte Infrarotdetektoren mit zwei Betriebsarten"
     ),
     "patent-v2o5-sandwich": t(
-      "一种五氧化二钒热敏薄膜的三明治结构及其制备方法",
-      "Sandwichstruktur einer thermosensitiven Vanadiumpentoxidschicht und Verfahren zu ihrer Herstellung"
+      "三明治结构的五氧化二钒热敏薄膜及其制备方法",
+      "Temperaturempfindliche Vanadiumpentoxid-Dünnschicht mit Sandwichstruktur und Verfahren zu ihrer Herstellung"
     )
   };
 

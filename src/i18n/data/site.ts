@@ -20,15 +20,15 @@ export function getSite(locale: Locale) {
   return {
     siteConfig: {
       ...site.siteConfig,
-      role: t("博士后研究人员 · 材料物理学者", "Postdoktorand · Materialphysiker"),
+      role: t("材料物理 · 博士后研究人员", "Postdoktorand · Materialphysiker"),
       title: t("Lu Hao | 薄膜材料与器件研究", "Lu Hao | Dünnschichten und Bauelemente"),
       description: t(
-        "研究涵盖薄膜生长、结构与性能表征、微纳加工及面向器件应用的材料设计，涉及功能氧化物、传感与储能。",
-        "Forschung zu Dünnschichtwachstum, Struktur-Eigenschafts-Beziehungen sowie Mikro- und Nanofabrikation mit Schwerpunkt auf funktionellen Oxiden, Sensorik und Energiespeicherung."
+        "Lu Hao 博士的研究涵盖功能氧化物薄膜的生长、结构与物性表征，以及微纳加工技术在传感器和储能器件中的应用。",
+        "Dr. Lu Hao untersucht Wachstum, Struktur und Eigenschaften dünner Schichten. Seine Forschungsschwerpunkte sind funktionelle Oxide, Mikro- und Nanofabrikation, Sensorik und Energiespeicherung."
       ),
       shortBio: t(
-        "我结合薄膜生长、结构与物性表征和微纳加工，研究材料的响应机制，并探索其在传感、储能及微型器件中的应用。",
-        "Ich verbinde Dünnschichtwachstum, Struktur- und Eigenschaftsanalyse sowie Mikro- und Nanofabrikation, um Materialverhalten zu verstehen und für Sensoren, Energiespeicher und Mikrobauelemente zu nutzen."
+        "我研究生长条件如何影响薄膜的结构与物性，并结合微纳加工技术，探索功能薄膜在传感、储能和微型器件中的应用。",
+        "Ich untersuche, wie die Wachstumsbedingungen die Struktur und die Eigenschaften dünner Schichten beeinflussen. Mit Verfahren der Mikro- und Nanofabrikation erprobe ich Anwendungen in Sensoren, Energiespeichern und Mikrobauelementen."
       ),
       location: t("德国吉森", "Gießen, Deutschland"),
       profileImageAlt: t("Lu Hao 博士的肖像", "Porträt von Dr. Lu Hao")

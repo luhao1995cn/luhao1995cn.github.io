@@ -1,15 +1,15 @@
 ---
 layout: post
 title: |
-  Skripte aus meiner Promotionszeit für automatisierte Raman-Messungen und die Anpassung von XRR-Daten
+  Python-Skripte aus meiner Promotionszeit für automatisierte Messungen und die Auswertung von XRR-Daten
 math: true
 ---
 
 ---
 
-## 🔹 Skripte zur Automatisierung wiederkehrender Messungen während meiner Promotion
+## 🔹 Automatisierung wiederkehrender Messaufgaben während meiner Promotion
 
-- **[Januar 2026]** Mit diesem Python-Skript automatisiere ich Impedanzmessungen bei variabler Temperatur. Das Skript liest die aktuelle Temperatur per optischer Zeichenerkennung (Tesseract OCR) direkt von der Benutzeroberfläche der Gerätesoftware ab. Es überwacht die Temperaturstabilität und löst mit pyautogui in vorgegebenen Zeitabständen Mausklicks aus. Eine Bildvorverarbeitung erhöht die Zuverlässigkeit der Zeichenerkennung. Das Skript protokolliert jede Messung mit Zeitstempel und Temperaturwert. So lassen sich auch längere Messreihen unbeaufsichtigt durchführen und die Datenaufnahme mit Phasen stabiler Temperatur abstimmen.
+- **[Januar 2026]** Für temperaturabhängige Impedanzmessungen habe ich ein Python-Skript geschrieben, das die Temperaturanzeige der Gerätesoftware mit der Texterkennung Tesseract (OCR) ausliest. Um Ziffern zuverlässiger zu erkennen, erhöht das Skript zunächst den Bildkontrast und schärft den Bildausschnitt nach. Es verfolgt den Temperaturverlauf, löst in festgelegten Abständen über `pyautogui` Mausklicks aus und protokolliert dabei Uhrzeit und Temperatur. So kann ich längere Messreihen unbeaufsichtigt laufen lassen und im Protokoll nachvollziehen, wie stabil die Temperatur bei der Datenaufnahme war.
 
   ```python
   import pyautogui
@@ -120,7 +120,7 @@ math: true
           save_click_records()
   ```
 
-- **[Januar 2026]** Dieses Python-Skript verwende ich zur Anpassung von Röntgenreflektometrie-Daten (XRR) an ein Modell für dünne Schichten. Es basiert auf einem Reflektivitätsmodell nach Parratt und liest die experimentellen XRR-Daten aus einer .xy-Datei ein. Nach der Normierung der Reflektivität erfolgt die Anpassung auf logarithmischer Skala mit scipy.optimize.curve_fit. Als wesentliche Strukturparameter der Schicht bestimme ich dabei die Elektronendichte, die Schichtdicke und die Grenzflächenrauheit. Das Skript zeigt, wie ich XRR-Daten in der Praxis auswerte. Es kann als Vorlage dienen, weiterverwendet und an andere Fragestellungen angepasst werden.
+- **[Januar 2026]** Mit dem zweiten Python-Skript werte ich Messungen der Röntgenreflektometrie (XRR) an dünnen Schichten aus. Es liest die Messwerte aus einer `.xy`-Datei ein, normiert die Reflektivität und bildet deren Logarithmus. Mit `scipy.optimize.curve_fit` passe ich anschließend ein Modell nach Parratt an die logarithmierten Messwerte an. Die Anpassung liefert die Elektronendichte und Dicke der Schicht sowie die Rauheit an beiden Grenzflächen. Das Skript zeigt meine Vorgehensweise bei der Auswertung und lässt sich an andere Proben und Messreihen anpassen.
 
   ```python
   import numpy as np

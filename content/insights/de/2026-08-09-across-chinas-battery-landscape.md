@@ -7,60 +7,60 @@ math: false
 
 <div class="post-date">August 2026</div>
 
-Bei einer kürzlichen Chinareise mit Professor Jürgen Janek hatte ich die seltene Gelegenheit, in kurzer Folge Einblicke in die Batterieforschung und -industrie des Landes zu gewinnen. Unsere Reise begann in Peking und führte uns über Wuhan, Hefei, Nanjing, Liyang, Ningbo, Ningde und Xiamen nach Shanghai.
+Auf einer Reise durch China mit Professor Jürgen Janek konnte ich mir in kurzer Zeit ein ungewöhnlich umfassendes Bild von der Batterieforschung und der Batterieindustrie des Landes machen. Von Peking aus führte uns die Reise über Wuhan, Hefei, Nanjing, Liyang, Ningbo, Ningde und Xiamen nach Shanghai.
 
-Unterwegs besuchten wir führende wissenschaftliche Einrichtungen und Unternehmen, darunter das Institut für Physik der Chinesischen Akademie der Wissenschaften, die University of Science and Technology of China, die Southeast University, die Xiamen University, CATL, Gotion High-Tech sowie Forschungsinstitute im Jangtse-Delta. Außerdem konnte ich mich mit namhaften Fachleuten der Batterieforschung austauschen, darunter die Professoren Li Hong, Yang Yong und Zhang Xinping.
+Zu unseren Stationen gehörten das Institut für Physik der Chinesischen Akademie der Wissenschaften, die University of Science and Technology of China, die Southeast University, die Xiamen University, CATL, Gotion High-Tech und mehrere Forschungsinstitute im Jangtse-Delta. Unterwegs hatte ich Gelegenheit, mit führenden Fachleuten der Batterieforschung zu sprechen, darunter die Professoren Li Hong, Yang Yong und Zhang Xinping.
 
 ![Mitglieder der Reisegruppe in Peking](/assets/posts/china-battery-visit/beijing-visit.jpg)
 
 *Mitglieder der Reisegruppe in Peking.*
 
-Zum ersten Mal konnte ich mich in so kurzer Zeit derart intensiv mit Forschung und Industrie im chinesischen Batteriesektor befassen. Die Reise hat meinen Blick auf Festkörperbatterien erweitert. Fünf Gedanken sind mir besonders im Gedächtnis geblieben. Ich vermute, dass ich im Laufe meiner eigenen Arbeit auf diesem Gebiet immer wieder darauf zurückkommen werde.
+Zum ersten Mal erlebte ich die akademische und die industrielle Batterieforschung in China so unmittelbar nebeneinander. Das hat meinen Blick auf Festkörperbatterien verändert. Fünf Beobachtungen werden mich wohl auch in meiner eigenen Arbeit auf diesem Gebiet weiter beschäftigen.
 
-## 1. Die Industrie setzt Forschungsergebnisse um und wirft neue wissenschaftliche Fragen auf
+## 1. Die industrielle Fertigung wirft neue Forschungsfragen auf
 
-Am meisten überraschte mich, dass die industrielle Forschung und Entwicklung der akademischen Forschung in manchen Bereichen der Batterietechnologie voraus zu sein schien. Das betraf die Prozessintegration, die Übertragung auf den industriellen Maßstab und die Identifikation von Ausfallmechanismen. Aus der Halbleiterforschung und der Arbeit mit funktionellen Materialien, die mir vertrauter sind, kenne ich es anders. Dort stehen häufig wissenschaftliche Einrichtungen am Anfang grundlegender Entdeckungen und neuer Bauelementkonzepte.
+Am meisten überraschte mich, dass die industrielle Forschung und Entwicklung der akademischen Forschung in Teilbereichen der Batterietechnologie voraus zu sein schien. Besonders fiel mir das bei der Prozessintegration, der Übertragung von Verfahren auf den industriellen Maßstab und der Ermittlung von Ausfallursachen auf. Aus der Halbleiterforschung und der Arbeit mit funktionellen Materialien bin ich eher gewohnt, dass grundlegende Entdeckungen und neue Bauelementkonzepte zunächst an Forschungseinrichtungen entstehen.
 
-Die Batterieentwicklung orientiert sich stark an der Anwendung. Viele ihrer wichtigsten Probleme lassen sich an einer kleinen Laborzelle nur ansatzweise erkennen. Sie treten erst in der Fertigung, bei der Systemintegration und im Langzeitbetrieb zutage. Der Wissenstransfer verläuft daher in beide Richtungen. Die Produktion selbst legt neue Phänomene offen und wirft wissenschaftliche Fragen auf.
+Bei der Batterieentwicklung geben die Anforderungen der Praxis oft die Richtung vor. Viele entscheidende Probleme sind an kleinen Laborzellen allenfalls ansatzweise zu erkennen. Erst in der Fertigung, bei der Systemintegration oder im Langzeitbetrieb treten sie deutlich zutage. Die Produktion bringt so Phänomene zum Vorschein, aus denen sich neue Fragen für die Grundlagenforschung ergeben.
 
-![Teilnehmende eines Austauschs zwischen Wissenschaft und Industrie zur Batterieforschung](/assets/posts/china-battery-visit/research-exchange.jpg)
+![Gespräch zwischen Forschenden aus Wissenschaft und Industrie](/assets/posts/china-battery-visit/research-exchange.jpg)
 
-*Ein Gespräch auf unserer Reise zu Forschungseinrichtungen und Unternehmen der Batteriebranche.*
+*Fachgespräch während unserer Besuche in Forschungseinrichtungen und Unternehmen der Batteriebranche.*
 
-## 2. Der intensive Wettbewerb macht den Bedarf an grundlegenden Durchbrüchen sichtbar
+## 2. Was der intensive Wettbewerb über den Forschungsbedarf verrät
 
-Als Zweites beeindruckte mich, wie intensiv der Wettbewerb in der Forschung an Festkörperbatterien ist. Unternehmen und Institute konkurrieren miteinander, unterschiedliche technologische Ansätze stehen im Wettbewerb und bisweilen werden sogar innerhalb derselben Organisation konkurrierende Konzepte verfolgt.
+Auffällig war auch der intensive Wettbewerb in der Forschung an Festkörperbatterien. Um die aussichtsreichsten technologischen Ansätze ringen Unternehmen und Institute untereinander, bisweilen auch verschiedene Gruppen innerhalb derselben Einrichtung.
 
-Meines Erachtens liegt das zum Teil daran, dass ein einzelner theoretischer oder technologischer Durchbruch, der das Gebiet grundlegend neu ordnet, bisher ausgeblieben ist. Viele Teams arbeiten nach wie vor mit verwandten Materialsystemen und technischen Konzepten. Sie verbessern die Ionenleitfähigkeit, die Grenzflächenstabilität, die Zyklenlebensdauer, die Energiedichte, die Sicherheit und die Fertigungseignung. Diese Fortschritte sind wichtig. Der Wettbewerb kann sich dadurch allerdings auf kleine Verbesserungen bei ähnlichen Leistungskennzahlen verengen.
+Eine Erklärung sehe ich darin, dass ein theoretischer oder technologischer Durchbruch, der dem gesamten Gebiet eine neue Richtung gibt, bislang ausgeblieben ist. Viele Teams arbeiten mit ähnlichen Materialsystemen und technischen Konzepten. Sie verbessern die Ionenleitfähigkeit, die Grenzflächenstabilität, die Zyklenlebensdauer, die Energiedichte, die Sicherheit und die Eignung für die industrielle Fertigung. So wichtig diese Fortschritte sind, im Wettbewerb geht es dann mitunter nur noch um kleine Zugewinne bei denselben Kennzahlen.
 
-Mehr Vertrauen zwischen Unternehmen und Forschungseinrichtungen könnte helfen, aus industriell beobachteten Ausfallmechanismen präzise Fragen für die Grundlagenforschung abzuleiten. Umgekehrt könnte ein tieferes physikalisches Verständnis grundlegend andere Materialsysteme und technische Lösungswege erschließen. Mit eigenständigen Konzepten könnten sich Unternehmen durch ihre Ideen voneinander abheben, statt auf demselben Weg ausschließlich um kleine Verbesserungen zu konkurrieren.
+Mehr Vertrauen zwischen Unternehmen und Forschungseinrichtungen könnte helfen, aus den in der Praxis beobachteten Ausfällen präzise Fragen für die Grundlagenforschung abzuleiten. Ein tieferes Verständnis der physikalischen Ursachen könnte wiederum den Weg für andere Materialsysteme und technische Lösungen öffnen. Unternehmen hätten damit mehr Möglichkeiten, sich durch eigenständige Konzepte voneinander abzuheben.
 
-## 3. Der Batteriemarkt der nächsten Entwicklungsphase ist global
+## 3. Wachstum auf internationalen Märkten
 
-Mich beeindruckte, welche Größenordnung Chinas Batterieindustrie erreicht hat und wie sichtbar sie im Alltag ist. Elektrofahrzeuge gehören in China bereits deutlich stärker zum Straßenbild als in Deutschland. Märkte wie Deutschland bieten noch erhebliches Wachstumspotenzial. Auch der [Global EV Outlook 2025 der Internationalen Energieagentur (IEA)](https://www.iea.org/reports/global-ev-outlook-2025) zeigt, wie unterschiedlich sich die Elektromobilität in den einzelnen Regionen entwickelt.
+Die Größenordnung der chinesischen Batterieindustrie zeigt sich auch im Alltag. Auf Chinas Straßen begegneten mir weit mehr Elektrofahrzeuge als in Deutschland. Märkte wie Deutschland bieten noch erhebliches Wachstumspotenzial. Auch der [Global EV Outlook 2025 der Internationalen Energieagentur (IEA)](https://www.iea.org/reports/global-ev-outlook-2025) zeigt, wie unterschiedlich sich die Elektromobilität in den einzelnen Regionen entwickelt.
 
-Für chinesische Batterieunternehmen mit ausgeprägten technologischen und fertigungstechnischen Kompetenzen wird die nächste Phase daher sowohl vom Wettbewerb im Inland als auch von der internationalen Expansion geprägt sein. Damit aus technologischer Stärke eine dauerhafte Präsenz auf dem Weltmarkt wird, braucht es lokale Lieferketten, technische Entwicklungskapazitäten im Ausland, technischen Service und langfristige Partnerschaften.
+Für chinesische Batterieunternehmen mit hoher technologischer Kompetenz und leistungsfähiger Fertigung dürfte neben dem Wettbewerb im Inland die Erschließung internationaler Märkte an Bedeutung gewinnen. Eine dauerhafte Präsenz im Ausland setzt voraus, dass diese Unternehmen vor Ort Lieferketten aufbauen, Entwicklungsarbeit leisten, technischen Service anbieten und langfristige Partnerschaften eingehen.
 
-## 4. Etablierte Denkschulen schaffen fachliche Tiefe und bergen Risiken
+## 4. Chancen und Risiken etablierter Denkschulen
 
-An den besuchten Einrichtungen fiel mir auf, dass sich um bestimmte Materialien, Zellkonzepte und Forschungsmethoden eigenständige, zunehmend gefestigte Denkschulen herausgebildet haben. Eine solche Kontinuität kann ein großer Vorteil sein. Sie bewahrt Wissen, sichert langfristig experimentelle Kompetenzen und ermöglicht eine technische Tiefe, die sich in kurzen Projekten kaum aufbauen lässt.
+An den besuchten Einrichtungen fiel mir auf, dass sich um bestimmte Materialien, Zellkonzepte und Forschungsmethoden eigenständige Denkschulen herausgebildet haben. Wer über viele Jahre an einem Thema arbeitet, kann Wissen weitergeben, experimentelle Fertigkeiten erhalten und technische Erfahrung in einem Umfang sammeln, der in kurzen Projekten kaum zu erreichen ist.
 
-Zugleich können sich etablierte Netzwerke nach innen wenden. Wenn akademische Traditionen, technologische Ansätze und Kooperationsmuster zu starr werden, finden unkonventionelle Ideen unter Umständen schwerer Eingang in die Diskussion. Langfristig stellt sich die Frage, wie sich das gesammelte Fachwissen bewahren lässt und gleichzeitig der interdisziplinäre Austausch gefördert werden kann, damit auch alternative Ansätze eine faire Chance auf Erprobung erhalten.
+Zugleich besteht die Gefahr, dass sich etablierte Netzwerke nach außen abschotten. Wenn wissenschaftliche Traditionen, technische Ansätze und Kooperationen zu starr werden, fällt es schwerer, unkonventionelle Ideen in die Diskussion einzubringen. Wie lässt sich das über Jahre erworbene Wissen bewahren und zugleich der Austausch über Fachgrenzen hinweg fördern? Und wie schaffen wir Raum, um alternative Ansätze unvoreingenommen zu erproben?
 
 ![Gäste und Gastgeber bei einem der Institutsbesuche in China](/assets/posts/china-battery-visit/hosts-and-visitors.jpg)
 
-*Gäste und Gastgeber bei einem unserer Besuche an chinesischen Einrichtungen.*
+*Gäste und Gastgeber bei einem Institutsbesuch in China.*
 
-## 5. Festkörperbatterien bleiben eine Frage der physikalischen Grundlagenforschung
+## 5. Offene Fragen zur Physik der Festkörperbatterie
 
-Besonders interessiert mich, wie viele grundlegende wissenschaftliche Fragen noch offen sind. Selbst in Gesprächen mit führenden Forschenden kamen wir immer wieder auf mikroskopische Mechanismen zurück, für die es bislang kein einheitliches physikalisches Bild gibt.
+Mich persönlich beschäftigt vor allem, wie viele grundlegende Fragen noch offen sind. Auch in Gesprächen mit führenden Fachleuten kamen wir immer wieder auf mikroskopische Mechanismen zurück, für die bislang ein einheitliches physikalisches Bild fehlt.
 
-Die Herausforderung bei einer Festkörperbatterie reicht weit über die Materialoptimierung hinaus. Sie ist ein stark gekoppeltes System, in dem auf mehreren Skalen Ionen- und Elektronentransport, Grenzflächenreaktionen, Defekte, mechanische Spannungen, chemische Potenziale, Raumladungseffekte, Phasenumwandlungen und Nichtgleichgewichtsprozesse zusammenwirken. Aus physikalischer Sicht haben wir es also mit vielen wechselwirkenden Freiheitsgraden zu tun. Ihr kollektives Verhalten lässt sich kaum verstehen, wenn man jede Komponente für sich optimiert.
+In einer Festkörperbatterie sind zahlreiche Prozesse über mehrere Größen- und Zeitskalen hinweg eng gekoppelt. Ionen- und Elektronentransport, Grenzflächenreaktionen, Defekte, mechanische Spannungen, chemische Potenziale, Raumladungseffekte, Phasenumwandlungen und Nichtgleichgewichtsprozesse beeinflussen einander. Physikalisch betrachtet haben wir es mit einem System aus vielen wechselwirkenden Freiheitsgraden zu tun. Wer jede Komponente für sich optimiert, erfasst das kollektive Verhalten des Systems nur unzureichend.
 
-Deshalb hoffe ich, dass sich mehr Forschende mit physikalischem Hintergrund diesem Gebiet zuwenden und eng mit Kolleginnen und Kollegen aus Chemie, Materialwissenschaften und Ingenieurwesen zusammenarbeiten. Einzelne Leistungskennzahlen weiter zu verbessern bleibt unerlässlich. Was den nächsten großen technologischen Wandel letztlich ermöglicht, könnte jedoch ein tieferes Verständnis der zugrunde liegenden Mechanismen sein.
+Ich hoffe deshalb, dass sich künftig mehr Physikerinnen und Physiker der Batterieforschung zuwenden und eng mit Fachleuten aus Chemie, Materialwissenschaften und Ingenieurwesen zusammenarbeiten. Einzelne Leistungskennzahlen zu verbessern bleibt wichtig. Den nächsten großen technologischen Fortschritt ermöglicht aber vielleicht erst ein tieferes Verständnis der zugrunde liegenden Mechanismen.
 
 ## Ausblick
 
-Auf dieser Reise habe ich erfahren, mit welchem Tempo und in welchem Umfang sich die Batterietechnologie in China entwickelt. Zugleich habe ich ein besonderes Innovationsumfeld kennengelernt, in dem industrieller Bedarf, Grundlagenforschung und Ingenieurwissenschaften eng miteinander verflochten sind.
+Die Reise hat mir gezeigt, wie schnell und in welchem Umfang sich die Batterietechnologie in China entwickelt. Besonders eindrücklich war für mich, wie eng die Anforderungen der Industrie, die Grundlagenforschung und die technische Entwicklung ineinandergreifen.
 
-Ich bin mit großem Respekt vor den Menschen zurückgekehrt, die in den unterschiedlichsten Bereichen dieses Feldes arbeiten, und mit mehr Fragen als zuvor. Für mich gehört es zu den wertvollsten Ergebnissen einer Forschungsreise, über einfache Schlussfolgerungen hinaus ein klareres Gespür dafür zu entwickeln, welchen Fragen man langfristig nachgehen sollte.
+Ich bin mit großem Respekt vor den Menschen zurückgekehrt, die in den verschiedenen Bereichen der Batterieforschung und -fertigung arbeiten, und mit mehr Fragen als zuvor. Für mich liegt ein besonderer Wert solcher Forschungsreisen darin, klarer zu sehen, welchen Fragen es sich langfristig nachzugehen lohnt.

@@ -1,18 +1,18 @@
 ---
 layout: post
 title: |
-  Thermische Hysterese in VO₂ und ihre Verringerung durch Metalldotierung im Modell der freien Energie nach Landau
+  Thermische Hysterese in VO₂ aus Sicht der Landau-Theorie
 math: true
 ---
 
 <div class="post-date">23. Februar 2026</div>
 
-  <p>VO₂ ist für seinen Metall-Isolator-Übergang (MIT) nahe Raumtemperatur bekannt. Damit einher geht eine strukturelle Umwandlung zwischen der Rutilphase R und der monoklinen Phase M1. Im Experiment fällt die <strong>thermische Hysterese</strong> auf. Die Übergangstemperatur beim Aufheizen unterscheidet sich von der beim Abkühlen. Anhand der <strong>freien Energie nach Landau</strong> erläutere ich, wie die Hysterese entsteht und warum eine <strong>Dotierung mit Metallen</strong> wie W, Mo, Nb oder Ru häufig die <strong>Hysteresebreite verringert</strong>.</p>
+  <p>Bei VO₂ geht der Metall-Isolator-Übergang (MIT) nahe Raumtemperatur mit einer Strukturumwandlung zwischen der monoklinen Phase M1 und der Rutilphase R einher. Beim Aufheizen liegt die Übergangstemperatur höher als beim Abkühlen. Wie diese <strong>thermische Hysterese</strong> entsteht und weshalb eine <strong>Dotierung mit Metallen</strong> wie W, Mo, Nb oder Ru die Hysteresebreite häufig verringert, lässt sich anhand der <strong>freien Energie nach Landau</strong> erklären.</p>
 
   <hr>
 
   <h3>1. Freie Energie nach Landau für einen Phasenübergang erster Ordnung</h3>
-  <p>Zur Unterscheidung der beiden Phasen führe ich einen Ordnungsparameter <strong>\(\eta\)</strong> ein. Je nach Fragestellung kann \(\eta\) als effektives Maß für die symmetriebrechende Verzerrung dienen, etwa für die Amplitude der V–V-Dimerisierung, oder als äquivalenter Ordnungsparameter für die gekoppelte elektronische und strukturelle Ordnung. Die einfachste Landau-Entwicklung, die einen <strong>Übergang erster Ordnung</strong> beschreiben kann, lautet</p>
+  <p>Die beiden Phasen lassen sich durch einen Ordnungsparameter <strong>\(\eta\)</strong> unterscheiden. Je nach Fragestellung beschreibt \(\eta\) die Stärke der symmetriebrechenden Gitterverzerrung, etwa die Amplitude der V–V-Dimerisierung, oder erfasst die Kopplung von elektronischer und struktureller Ordnung. Die einfachste Landau-Entwicklung, die einen <strong>Übergang erster Ordnung</strong> beschreibt, lautet</p>
   <div class="formula-block">
     \[ F(\eta, T) = a(T)\eta^2 + b\eta^4 + c\eta^6, \quad c>0, \quad a(T) = \alpha (T - T_0). \]
   </div>
@@ -31,22 +31,22 @@ math: true
 
   <hr>
 
-  <h3>2. Entstehung der Hysterese durch Metastabilität, Energiebarriere und Spinodalen</h3>
-  <p>Die thermische Hysterese ergibt sich unmittelbar aus dem Verlauf der freien Energie bei einem Übergang erster Ordnung.</p>
+  <h3>2. Wie entsteht die Hysterese?</h3>
+  <p>Entscheidend ist, wie sich die Minima der freien Energie mit der Temperatur verändern.</p>
   <ol>
-    <li><strong>In einem bestimmten Temperaturbereich sind beide Phasen lokal stabil, sodass Metastabilität möglich ist.</strong> Das System kann in einem <strong>lokalen Minimum</strong> verbleiben, auch wenn dieses nicht mehr das globale Minimum ist.</li>
-    <li><strong>Eine endliche Energiebarriere trennt die Minima.</strong> Für den Phasenwechsel muss das System die Barriere überwinden oder Keime der neuen Phase bilden. Der Übergang erfolgt daher nicht genau bei der Gleichgewichtsbedingung für die Koexistenz beider Phasen.</li>
-    <li><strong>Der Phasenwechsel erfolgt an den Stabilitätsgrenzen (Spinodalen).</strong> Beim Aufheizen kann die Tieftemperaturphase überhitzt bleiben, bis ihr Minimum verschwindet. Beim Abkühlen kann die Hochtemperaturphase entsprechend unterkühlt fortbestehen, bis ihr Minimum verschwindet.</li>
+    <li><strong>In einem bestimmten Temperaturbereich sind beide Phasen lokal stabil.</strong> Das System kann in einem <strong>lokalen Minimum</strong> verbleiben, selbst wenn die andere Phase bereits energetisch günstiger ist. Die ursprüngliche Phase ist dann metastabil.</li>
+    <li><strong>Eine endliche Energiebarriere trennt die Minima.</strong> Um die Phase zu wechseln, muss das System diese Barriere überwinden, etwa durch Keimbildung. Die Umwandlung kann sich daher über die Temperatur hinaus verzögern, bei der beide Phasen im Gleichgewicht koexistieren.</li>
+    <li><strong>An den Stabilitätsgrenzen (Spinodalen) verschwinden die jeweiligen Minima.</strong> Beim Aufheizen kann die Tieftemperaturphase bis zu ihrer Stabilitätsgrenze überhitzt werden. Umgekehrt kann die Hochtemperaturphase beim Abkühlen bis zu ihrer Stabilitätsgrenze unterkühlt werden.</li>
   </ol>
-  <p>Mathematisch ist die Stabilitätsgrenze durch zwei gleichzeitig zu erfüllende Bedingungen gegeben.</p>
+  <p>An einer Stabilitätsgrenze gelten gleichzeitig die beiden Bedingungen</p>
   <div class="formula-block">
     \[ \frac{\partial F}{\partial \eta}=0, \qquad \frac{\partial^2 F}{\partial \eta^2}=0. \]
   </div>
-  <p>Für den Zweig mit nicht verschwindendem Ordnungsparameter ergibt sich folgender Spinodalpunkt.</p>
+  <p>Für den Zweig mit nicht verschwindendem Ordnungsparameter liegt der Spinodalpunkt bei</p>
   <div class="formula-block">
     \[ \eta_{\mathrm{sp}}^{2} = -\frac{b}{3c} \quad (b<0), \qquad a_{\uparrow} = \frac{b^{2}}{3c}. \]
   </div>
-  <p>Für den Zweig \(\eta = 0\) folgt die Stabilität aus</p>
+  <p>Für den Zweig \(\eta = 0\) erhält man die Stabilitätsgrenze aus</p>
   <div class="formula-block">
     \[ \left.\frac{\partial^2 F}{\partial \eta^2}\right|_{\eta=0} = 2a, \quad \Rightarrow \quad a_{\downarrow}=0. \]
   </div>
@@ -58,28 +58,28 @@ math: true
   <div class="formula-block">
     \[ \Delta T_{\mathrm{spin}} = T_{\uparrow}-T_{\downarrow} = \frac{b^2}{3\alpha c}. \]
   </div>
-  <p><strong>Physikalisch bedeutet das,</strong> dass die Hysterese umso breiter wird, je stärker der Charakter erster Ordnung ausgeprägt ist. Bei großem \(|b|\) im Verhältnis zu \(c\) steigt die Barriere und der Temperaturbereich der Metastabilität wächst.</p>
+  <p>Je ausgeprägter der <strong>Charakter des Übergangs erster Ordnung</strong> ist, desto breiter ist die Hysterese. Ist \(|b|\) im Verhältnis zu \(c\) groß, so ist die Energiebarriere hoch und der Temperaturbereich, in dem metastabile Zustände bestehen können, entsprechend breit.</p>
 
   <hr>
 
-  <h3>3. Warum die Dotierung mit Metallen die Hysterese oft verschmälert</h3>
-  <p>Im Experiment senkt eine Metalldotierung häufig die Übergangstemperatur und verringert zugleich die Hysteresebreite. Im Rahmen der Landau-Theorie ergänzen sich zwei Erklärungen. <strong>Thermodynamisch schwächt sich der Charakter erster Ordnung ab.</strong> <strong>Kinetisch werden die Keimbildung und die Bewegung von Domänen erleichtert.</strong></p>
+  <h3>3. Warum verringert eine Dotierung mit Metallen häufig die Hysteresebreite?</h3>
+  <p>Experimente zeigen, dass eine Dotierung mit Metallen häufig sowohl die Übergangstemperatur als auch die Hysteresebreite verringert. Dazu können zwei Mechanismen beitragen. Die Dotierung kann die <strong>freie Energie der Phasen</strong> verändern und zugleich die <strong>Keimbildung und die Bewegung der Domänenwände</strong> erleichtern.</p>
 
-  <h4>3.1 Thermodynamik – Abschwächung des Charakters erster Ordnung</h4>
-  <p>Durch die Dotierung werden die Landau-Koeffizienten renormiert. Daraus folgt</p>
+  <h4>3.1 Thermodynamik – Einfluss auf die Energiebarriere</h4>
+  <p>Die Dotierung verändert die Landau-Koeffizienten. Mit den so renormierten Koeffizienten ergibt sich für die Hysteresebreite in Abhängigkeit von der Dotierstoffkonzentration</p>
   <div class="formula-block">
     \[ \Delta T_{\mathrm{spin}}(x) \propto \frac{b_{\mathrm{eff}}(x)^2}{\alpha_{\mathrm{eff}}(x)\,c_{\mathrm{eff}}(x)}. \]
   </div>
-  <p>Empirisch zeigt sich häufig, dass die Dotierung den <strong>Charakter erster Ordnung abschwächt</strong>. Im Modell nimmt dann \(|b_{\mathrm{eff}}|\) ab oder \(c_{\mathrm{eff}}\) zu. Beide Änderungen können auch gemeinsam auftreten. Sie verringern jeweils \(\Delta T\) und senken die Energiebarriere.</p>
+  <p>Bei dotierten Proben ist der <strong>Charakter des Übergangs erster Ordnung</strong> häufig schwächer ausgeprägt. Im Modell entspricht das einer Abnahme von \(|b_{\mathrm{eff}}|\), einer Zunahme von \(c_{\mathrm{eff}}\) oder beidem. In allen drei Fällen nehmen die Hysteresebreite \(\Delta T\) und die Höhe der Energiebarriere ab.</p>
 
-  <h4>3.2 Kinetik – Erleichterte Keimbildung</h4>
-  <p>Selbst wenn die freie Energie nach Landau weiterhin metastabile Zustände zulässt, hängen die <em>beobachteten</em> Schalttemperaturen stark von der Keimbildung und dem Domänenwachstum ab. Die Dotierung mit Metallen schafft häufig zusätzliche <strong>Zentren für die heterogene Keimbildung</strong> und verringert die elastische Fehlanpassung. Das erleichtert die <strong>Bewegung der Domänenwände</strong>.</p>
+  <h4>3.2 Kinetik – erleichterte Keimbildung</h4>
+  <p>Auch wenn das Landau-Modell weiterhin metastabile Zustände zulässt, bestimmen Keimbildung und Domänenwachstum maßgeblich, bei welchen Temperaturen der Phasenübergang <em>im Experiment</em> stattfindet. Die Dotierung mit Metallen schafft häufig zusätzliche <strong>Zentren für die heterogene Keimbildung</strong>. Sie kann zudem die elastische Fehlanpassung verringern und so die <strong>Bewegung der Domänenwände</strong> erleichtern.</p>
 
   <hr>
 
   <h3>4. Schlussfolgerungen</h3>
   <ul>
-    <li>Die <strong>Hysterese in VO₂</strong> ergibt sich aus dem Verlauf der <strong>freien Energie nach Landau bei einem Übergang erster Ordnung</strong> mit <strong>zwei durch eine Barriere getrennten Minima</strong>.</li>
+    <li>Die <strong>Hysterese in VO₂</strong> lässt sich mit dem Landau-Modell für einen Übergang erster Ordnung erklären. Die freie Energie weist <strong>zwei Minima auf, die durch eine Barriere getrennt sind</strong>.</li>
     <li>Im einfachsten Landau-Modell gilt für die intrinsische Hysteresebreite \(\Delta T \sim \frac{b^2}{\alpha c}\).</li>
-    <li>Die <strong>Dotierung mit Metallen verringert die Hysteresebreite</strong>, indem sie den Charakter erster Ordnung abschwächt und die Keimbildung sowie die Entwicklung der Domänen erleichtert.</li>
+    <li>Eine <strong>Dotierung mit Metallen</strong> kann die Hysterese verschmälern, indem sie die Energiebarriere senkt und sowohl die Keimbildung als auch das Domänenwachstum erleichtert.</li>
   </ul>

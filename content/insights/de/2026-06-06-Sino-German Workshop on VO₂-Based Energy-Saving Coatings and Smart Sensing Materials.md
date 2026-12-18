@@ -7,16 +7,16 @@ math: true
 
 <div class="post-date">Juni 2026</div>
 
-Im Juni 2026 nahm ich in Wuhan an einem deutsch-chinesischen Workshop zu energiesparenden Beschichtungen auf VO₂-Basis, Materialien für intelligente Sensorik und Informationstechnik sowie Nanotechnologie teil. Forschende aus China und Deutschland diskutierten über funktionelle Oxide, die Physik von Phasenübergängen, Dünnschichttechnologien und mögliche Anwendungen in Bauelementen.
+Im Juni 2026 nahm ich in Wuhan an einem deutsch-chinesischen Workshop zu energiesparenden Beschichtungen auf VO₂-Basis, Materialien für intelligente Sensorik und Informationstechnik sowie Nanotechnologie teil. Wir diskutierten die Physik der Phasenübergänge in funktionellen Oxiden, Verfahren der Dünnschichttechnik und mögliche Anwendungen in Bauelementen.
 
 <img src="/assets/img/posts/2026-06-16-donghu-vo2-symposium/3.jpeg" alt="Namensschild beim deutsch-chinesischen Workshop in Wuhan" style="width: 100%; border-radius: 12px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
 
-An der Organisation des Treffens war ich ebenfalls beteiligt. Der Workshop bot eine wertvolle Gelegenheit zum wissenschaftlichen Austausch. Insbesondere konnten wir die Forschung an funktionellen Beschichtungen auf VO₂-Basis in einen größeren Zusammenhang mit Energieeffizienz, intelligenter Sensorik und Nanomaterialien stellen. Es war mir wichtig, den Austausch zwischen den beteiligten Einrichtungen und Forschenden beider Länder zu unterstützen.
+Als Mitorganisator unterstützte ich den Austausch zwischen den beteiligten Forschungseinrichtungen in China und Deutschland. Besonders interessant war für mich die Frage, wie die Forschung an funktionellen VO₂-Beschichtungen zur Energieeffizienz und zur Entwicklung intelligenter Sensoren beitragen kann und welche Rolle Nanomaterialien dabei spielen.
 
 <img src="/assets/img/posts/2026-06-16-donghu-vo2-symposium/1.jpeg" alt="Gruppenfoto beim deutsch-chinesischen VO₂-Workshop" style="width: 100%; border-radius: 12px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
 
-In meinem Beitrag stellte ich aktuelle Erfahrungen und Forschungsansätze zu ungekühlten Infrarotdetektoren, MEMS-basierten Bauelementarchitekturen und zur Untersuchung von TiₓV₁₋ₓO₂ als möglicher Thermistorschicht vor. In der Diskussion schlugen wir die Brücke von meinen früheren Arbeiten zu VO₂-Dünnschichten und zum Metall-Isolator-Übergang zu möglichen Anwendungen in der Infrarotsensorik und der thermischen Detektion.
+In meinem Vortrag berichtete ich über meine jüngsten Erfahrungen mit ungekühlten Infrarotdetektoren. Dabei ging es um den Aufbau von Detektoren auf Basis mikroelektromechanischer Systeme (MEMS) und um die Frage, ob sich TiₓV₁₋ₓO₂ als Thermistorschicht eignet. Anschließend diskutierten wir, wie sich Erkenntnisse aus meinen früheren Arbeiten zum Metall-Isolator-Übergang in VO₂-Dünnschichten für die Infrarotsensorik und die thermische Strahlungsdetektion nutzen lassen.
 
-<img src="/assets/img/posts/2026-06-16-donghu-vo2-symposium/2.jpeg" alt="Vortrag über ungekühlte Infrarotdetektoren und Thermistorschichten aus Ti-V-O₂" style="width: 100%; border-radius: 12px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+<img src="/assets/img/posts/2026-06-16-donghu-vo2-symposium/2.jpeg" alt="Vortrag über ungekühlte Infrarotdetektoren und TiₓV₁₋ₓO₂ als mögliches Material für Thermistorschichten" style="width: 100%; border-radius: 12px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
 
-Für mich verband der Workshop wissenschaftlichen Austausch mit praktischer Zusammenarbeit. Ich konnte mich sowohl als Vortragender als auch als Mitorganisator einbringen und darüber nachdenken, wie sich die Grundlagenforschung an Phasenübergangsmaterialien noch enger mit konkreten Dünnschichtbauelementen und Anwendungen in der Sensorik verbinden lässt.
+Durch meine Mitarbeit an der Organisation und die Diskussionen nach dem Vortrag konnte ich die Zusammenarbeit aus zwei Perspektiven erleben. Für meine eigene Forschung nehme ich vor allem die Frage mit, wie sich Erkenntnisse über Phasenübergänge gezielter in die Entwicklung von Dünnschichtbauelementen und Sensoren einbeziehen lassen.

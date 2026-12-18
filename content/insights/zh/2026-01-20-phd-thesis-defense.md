@@ -7,8 +7,8 @@ math: true
 
 <div class="post-date">2026 年 1 月</div>
   <p>我顺利通过了博士学位论文答辩。论文题目为<strong>《Strain Engineering and Buffer Layer Design in VO₂ Thin Film Structures: From Phase Transition Mechanisms to Smart Window Applications》</strong>。🎓</p>
-  <p>感谢我的导师 <strong>Peter J. Klar 教授</strong>，以及答辩委员会成员 <strong>Yunbin He 教授</strong>、<strong>Christian Heiliger 教授</strong>和 <strong>Matthias Elm 教授</strong>给予的指导、深入的学术讨论和公正的评价。</p>
-  <p>也感谢同事们在过去几年里营造了相互协作、彼此启发的科研氛围。至此，我的博士阶段画上了句号。我正在寻找博士后和工业界的工作机会，希望将固体物理、光谱学和数据驱动的分析方法应用于实际问题。</p>
+  <p>感谢导师 <strong>Peter J. Klar 教授</strong>的悉心指导，也感谢答辩委员会的 <strong>Yunbin He 教授</strong>、<strong>Christian Heiliger 教授</strong>和 <strong>Matthias Elm 教授</strong>与我深入讨论论文中的问题，并给予公正的评价。</p>
+  <p>感谢同事们多年来的合作与启发。博士阶段至此告一段落。接下来，我希望继续从事博士后研究或到企业从事研发工作，运用固体物理、光谱学和数据驱动的分析方法解决实际问题。</p>
 
   <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-top: 28px;">
     <div style="display: flex; flex-direction: column; gap: 16px;">

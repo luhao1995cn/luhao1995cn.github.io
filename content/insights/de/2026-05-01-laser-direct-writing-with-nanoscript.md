@@ -1,15 +1,15 @@
 ---
 layout: post
 title: |
-  Direktes Laserschreiben mit NanoScript – von der programmierten Bahn zur Materialantwort
+  Direktes Laserschreiben mit NanoScript – von der programmierten Schreibbahn zur Materialreaktion
 math: true
 ---
 
-Seit Kurzem arbeite ich an einem Projekt zum **direkten Laserschreiben** mit. Die Grundidee besteht darin, mit der programmierbaren Plattform **NanoScript** mikrometergroße Strukturen zu entwerfen und unter kontrollierten Prozessbedingungen mit definierten Geometrien herzustellen.
+Seit Kurzem arbeite ich in einem Projekt zum **direkten Laserschreiben**. Mit der programmierbaren Plattform **NanoScript** entwerfen wir Mikrostrukturen und fertigen sie unter kontrollierten Prozessbedingungen mit der jeweils vorgegebenen Geometrie.
 
-NanoScript dient dabei auch als Zeichenwerkzeug. Vor allem übersetzt es die entworfene Geometrie in eine exakt festgelegte Scanbahn des Lasers und die zugehörigen Prozessparameter. Dazu gehören Laserleistung, Scangeschwindigkeit, Abstand der Fülllinien, Belichtungsdosis und Schreibreihenfolge.
+In NanoScript legen wir ausgehend vom geometrischen Entwurf fest, welcher Bahn der Laserfokus folgt und unter welchen Bedingungen er das Material belichtet. Zu den wesentlichen Prozessparametern gehören Laserleistung, Scangeschwindigkeit, Abstand der Fülllinien, Belichtungsdosis und Schreibreihenfolge.
 
-Die physikalischen Zusammenhänge lassen sich wie folgt darstellen.
+Der Zusammenhang zwischen der programmierten Schreibbahn und der Reaktion des Materials lässt sich schematisch darstellen.
 
 $$
 \text{NanoScript}
@@ -23,9 +23,9 @@ T(\mathbf{r},t)
 \text{material response}.
 $$
 
-Die im Skript festgelegte Bewegung bestimmt den lokalen optischen Energieeintrag. Dieser steuert wiederum die thermische, photochemische oder kombiniert thermisch-photochemische Veränderung des Materials.
+Die programmierte Bewegung des Fokus bestimmt, wie viel optische Energie an welchem Ort in das Material gelangt. Dieser Energieeintrag kann das Material thermisch, photochemisch oder durch das Zusammenwirken beider Prozesse verändern.
 
-## 1) Programmierte Bahn und lokale Lichtintensität
+## 1) Schreibbahn und lokale Lichtintensität
 
 Der Laserfokus folgt einer programmierten Bahn
 
@@ -39,9 +39,9 @@ $$
 v(t)=\left|\frac{d\mathbf{r}_0(t)}{dt}\right|.
 $$
 
-Wenn man in NanoScript eine Linie, eine regelmäßige Anordnung oder ein komplexes Muster vorgibt, legt man damit fest, wo sich der Fokus bewegt und wie lange die einzelnen Bereiche belichtet werden.
+Für eine einzelne Linie ebenso wie für eine regelmäßige Anordnung oder ein komplexes Muster legen wir in NanoScript die Bahn und die Geschwindigkeit des Fokus fest. Damit bestimmen wir zugleich die lokale Belichtungsdauer.
 
-Für einen fokussierten Gaußstrahl lässt sich die lokale Intensität näherungsweise angeben als
+Für die lokale Intensität eines fokussierten Gaußstrahls gilt näherungsweise
 
 $$
 I(\mathbf{r},t)=
@@ -51,29 +51,29 @@ I_0
 \right],
 $$
 
-Dabei ist $I_0$ die Spitzenintensität und $w_0$ der Radius der Strahltaille. Am stärksten ist die Wechselwirkung in der Nähe des bewegten Fokus.
+wobei $I_0$ die Spitzenintensität bezeichnet und $w_0$ den Radius der Strahltaille angibt. In der Nähe des bewegten Fokus ist die Wechselwirkung mit dem Material am stärksten.
 
 ## 2) Wie Leistung, Geschwindigkeit und Linienabstand die Dosis bestimmen
 
-Für eine einzelne Scanlinie lässt sich die Dosis pro Längeneinheit wie folgt abschätzen.
+Für eine einzelne Schreiblinie ergibt sich die eingetragene Energie pro Längeneinheit, die sogenannte Liniendosis, näherungsweise zu
 
 $$
 D_{\mathrm{line}}\approx\frac{\eta P}{v},
 $$
 
-Dabei ist $\eta$ ein effektiver Absorptionsfaktor.
+wobei $\eta$ für den effektiven Absorptionsfaktor steht.
 
-Für eine flächig ausgefüllte zweidimensionale Struktur ergibt sich näherungsweise die Flächendosis
+Für ein flächig gefülltes Muster ergibt sich entsprechend die Flächendosis
 
 $$
 D_{\mathrm{area}}\approx\frac{\eta P}{v h},
 $$
 
-Hier steht $h$ für den Abstand der Fülllinien. Die Gleichung zeigt, weshalb man $P$, $v$ und $h$ gemeinsam abstimmen muss. Eine geringere Geschwindigkeit, ein kleinerer Linienabstand und eine höhere Leistung erhöhen jeweils die lokal akkumulierte Dosis.
+wobei $h$ den Abstand benachbarter Fülllinien bezeichnet. Laserleistung $P$, Scangeschwindigkeit $v$ und Linienabstand $h$ müssen also aufeinander abgestimmt sein. Die lokale Dosis steigt, wenn wir bei sonst gleichen Bedingungen die Leistung erhöhen, die Geschwindigkeit verringern oder den Linienabstand verkleinern.
 
-## 3) Thermische Modifikation und Verbreiterung durch Wärmediffusion
+## 3) Wie Wärmediffusion die geschriebenen Linien verbreitert
 
-Bei überwiegend thermisch bedingter Modifikation gilt für die lokale Temperatur
+Verändert sich das Material überwiegend durch Erwärmung, gilt für die lokale Temperatur die Wärmeleitungsgleichung
 
 $$
 \rho C_p \frac{\partial T}{\partial t}
@@ -89,7 +89,7 @@ $$
 Q(\mathbf{r},t)\approx\alpha_{\mathrm{abs}} I(\mathbf{r},t).
 $$
 
-Für die thermische Diffusionslänge bietet sich folgende Abschätzung an.
+Die thermische Diffusionslänge lässt sich folgendermaßen abschätzen.
 
 $$
 L_{\mathrm{th}}\approx\sqrt{4\alpha_{\mathrm{th}}\tau},
@@ -97,59 +97,59 @@ L_{\mathrm{th}}\approx\sqrt{4\alpha_{\mathrm{th}}\tau},
 \tau\approx\frac{w_0}{v}.
 $$
 
-Selbst bei einer schmalen Linie im Entwurf kann sich der tatsächlich modifizierte Bereich also durch seitliche Wärmeausbreitung verbreitern.
+Durch die seitliche Wärmeausbreitung kann der veränderte Bereich daher breiter ausfallen als die im Entwurf vorgesehene Linie.
 
-## 4) Zwei-Photonen-Polymerisation in Systemen vom Typ Nanoscribe
+## 4) Zwei-Photonen-Polymerisation in Anlagen vom Typ Nanoscribe
 
-Bei der Zwei-Photonen-Polymerisation dominiert die nichtlineare Absorption.
+Bei der Zwei-Photonen-Polymerisation dominiert die nichtlineare Absorption. Die Absorptionsrate ist proportional zum Quadrat der Intensität.
 
 $$
 R_{2\mathrm{P}} \propto I^2.
 $$
 
-Die akkumulierte Zwei-Photonen-Dosis ergibt sich aus
+Für die während der Belichtung akkumulierte Zwei-Photonen-Dosis gilt
 
 $$
 D_{2\mathrm{P}}(\mathbf{r}) \propto \int I^2(\mathbf{r},t)\,dt,
 $$
 
-Die Polymerisation setzt erst ein, wenn die folgende Bedingung erfüllt ist.
+und die Polymerisation setzt erst ein, wenn die Dosis den Schwellenwert erreicht oder überschreitet.
 
 $$
 D_{2\mathrm{P}}(\mathbf{r}) \ge D_{\mathrm{th}}.
 $$
 
-Dieses Schwellenverhalten begrenzt die Polymerisation auf ein kleines Volumenelement (Voxel) im Fokus und ermöglicht so die Herstellung hochauflösender 3D-Strukturen.
+Dieses Schwellenverhalten begrenzt die Polymerisation auf ein kleines Volumenelement (Voxel) um den Fokus. Dadurch lassen sich dreidimensionale Strukturen mit hoher räumlicher Auflösung herstellen.
 
 ## 5) Welche Rolle NanoScript in der Praxis spielt
 
-Je nach Materialsystem können beim direkten Laserschreiben Photopolymerisation, lokale Erwärmung, Kristallisation, eine Umverteilung von Defekten, Sauerstoffmigration oder Phasenumwandlungen auftreten. In allen Fällen verknüpft NanoScript über die programmierbare Steuerung der Bahn und der Prozessparameter den **Strukturentwurf** mit der **tatsächlichen Wechselwirkung zwischen Laser und Material**.
+Je nach Materialsystem kann das direkte Laserschreiben eine Photopolymerisation auslösen, das Material lokal erwärmen, die Kristallisation anregen, Defekte umverteilen oder zu Sauerstoffmigration und Phasenumwandlungen führen. Über die programmierbare Schreibbahn und die Prozessparameter verknüpft NanoScript den **geometrischen Entwurf** mit der **Wechselwirkung zwischen Laserstrahl und Material**.
 
-Indem wir $P$, $v$, $h$ und die Schreibreihenfolge aufeinander abstimmen, können wir Linienmuster, periodische Anordnungen, gekoppelte Einheiten und komplexe mikroskopische Netzwerke reproduzierbar herstellen.
+Indem wir $P$, $v$, $h$ und die Schreibreihenfolge aufeinander abstimmen, können wir Linienmuster, periodische Anordnungen, gekoppelte Strukturelemente und komplexe Netzwerke im Mikrometerbereich reproduzierbar herstellen.
 
 ---
 
-Die folgenden Bilder zeigen Beispiele aus der Praxis. Besonders anschaulich ist ein mit hoher Strukturgenauigkeit gefertigtes Miniaturmodell des Himmelstempels im Mikrometermaßstab. Was auf den ersten Blick wie ein reines Anschauungsobjekt wirkt, eignet sich hervorragend, um die Möglichkeiten des Verfahrens einzuschätzen. Das Modell vereint gekrümmte Flächen, freitragende Elemente, scharfe Kanten, filigrane Säulen und Höhenunterschiede über mehrere Ebenen.
+Die folgenden Aufnahmen zeigen ein Miniaturmodell des Himmelstempels mit Strukturdetails im Mikrometerbereich. An diesem Beispiel lässt sich gut beurteilen, wie präzise das Verfahren unterschiedliche Geometrien abbildet. Das Modell vereint gekrümmte Flächen, freitragende Elemente, scharfe Kanten und filigrane Säulen auf mehreren Ebenen.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px;">
-  <a href="/assets/assets/0244441.jpg" target="_blank"><img src="/assets/assets/0244441.jpg" alt="Lasergeschriebene Mikrostruktur 0244441" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244442.jpg" target="_blank"><img src="/assets/assets/0244442.jpg" alt="Lasergeschriebene Mikrostruktur 0244442" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244443.jpg" target="_blank"><img src="/assets/assets/0244443.jpg" alt="Lasergeschriebene Mikrostruktur 0244443" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244444.jpg" target="_blank"><img src="/assets/assets/0244444.jpg" alt="Lasergeschriebene Mikrostruktur 0244444" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244445.jpg" target="_blank"><img src="/assets/assets/0244445.jpg" alt="Lasergeschriebene Mikrostruktur 0244445" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244446.jpg" target="_blank"><img src="/assets/assets/0244446.jpg" alt="Lasergeschriebene Mikrostruktur 0244446" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244447.jpg" target="_blank"><img src="/assets/assets/0244447.jpg" alt="Lasergeschriebene Mikrostruktur 0244447" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244448.jpg" target="_blank"><img src="/assets/assets/0244448.jpg" alt="Lasergeschriebene Mikrostruktur 0244448" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244449.jpg" target="_blank"><img src="/assets/assets/0244449.jpg" alt="Lasergeschriebene Mikrostruktur 0244449" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244450.jpg" target="_blank"><img src="/assets/assets/0244450.jpg" alt="Lasergeschriebene Mikrostruktur 0244450" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244451.jpg" target="_blank"><img src="/assets/assets/0244451.jpg" alt="Lasergeschriebene Mikrostruktur 0244451" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/0244452.jpg" target="_blank"><img src="/assets/assets/0244452.jpg" alt="Lasergeschriebene Mikrostruktur 0244452" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/20260501135232_34_29.jpg" target="_blank"><img src="/assets/assets/20260501135232_34_29.jpg" alt="Lasergeschriebene Mikrostruktur 20260501135232_34_29" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
-  <a href="/assets/assets/20260501135235_35_29.jpg" target="_blank"><img src="/assets/assets/20260501135235_35_29.jpg" alt="Lasergeschriebene Mikrostruktur 20260501135235_35_29" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244441.jpg" target="_blank"><img src="/assets/assets/0244441.jpg" alt="Draufsicht auf die radial angeordneten Dachrippen des Tempelmodells" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244442.jpg" target="_blank"><img src="/assets/assets/0244442.jpg" alt="Konzentrische Linien auf der Dachspitze in der Vergrößerung" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244443.jpg" target="_blank"><img src="/assets/assets/0244443.jpg" alt="Draufsicht auf die Treppenstufen unter dem Dachüberstand" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244444.jpg" target="_blank"><img src="/assets/assets/0244444.jpg" alt="Stufen und runde Geländerpfosten am rechten Rand des Tempelmodells" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244445.jpg" target="_blank"><img src="/assets/assets/0244445.jpg" alt="Bogenförmige Treppenstufen und Dachrippen in der Draufsicht" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244446.jpg" target="_blank"><img src="/assets/assets/0244446.jpg" alt="Draufsicht auf die Treppe und die Dachkanten links am Modell" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244447.jpg" target="_blank"><img src="/assets/assets/0244447.jpg" alt="Vergrößerter Geländerabschnitt zwischen zwei runden Pfosten" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244448.jpg" target="_blank"><img src="/assets/assets/0244448.jpg" alt="Schrägansicht der Dachspitze und der geschwungenen Dachrippen" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244449.jpg" target="_blank"><img src="/assets/assets/0244449.jpg" alt="Drei übereinanderliegende Dächer und die Säulen zwischen den Ebenen" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244450.jpg" target="_blank"><img src="/assets/assets/0244450.jpg" alt="Säulenreihe, Treppe und umlaufende Balustraden am Tempelmodell" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244451.jpg" target="_blank"><img src="/assets/assets/0244451.jpg" alt="Frontalansicht der Freitreppe mit beidseitigen Geländern" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/0244452.jpg" target="_blank"><img src="/assets/assets/0244452.jpg" alt="Detailaufnahme der Geländerpfosten und der Aussparungen in der Brüstung" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/20260501135232_34_29.jpg" target="_blank"><img src="/assets/assets/20260501135232_34_29.jpg" alt="Tempelmodell in einer Probenbox neben einer 20-Cent-Münze zum Größenvergleich" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
+  <a href="/assets/assets/20260501135235_35_29.jpg" target="_blank"><img src="/assets/assets/20260501135235_35_29.jpg" alt="Gesamtansicht des lasergeschriebenen Himmelstempels auf spiegelndem Untergrund" style="width:100%;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);"></a>
 </div>
 
 ---
 
-Wir freuen uns über Kooperationen mit Forschenden und Partnern, die sich für direktes Laserschreiben, die Herstellung von Mikrostrukturen und funktionelle Materialien interessieren.
+Wir freuen uns über Anfragen zur Zusammenarbeit auf den Gebieten des direkten Laserschreibens, der Mikrostrukturierung und der funktionellen Materialien.
 
 Wir arbeiten am **I. Physikalischen Institut** und am **Zentrum für Materialforschung (ZfM)** der **Justus-Liebig-Universität Gießen**.

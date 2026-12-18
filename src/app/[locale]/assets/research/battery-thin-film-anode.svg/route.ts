@@ -14,15 +14,15 @@ export function generateStaticParams() {
 const labels: Record<string, Pair> = {
   "Thin-film solid-state battery schematic": ["薄膜固态电池示意图", "Aufbau einer Dünnschicht-Festkörperbatterie"],
   "An original schematic showing a silicon nitride anode, solid electrolyte and cathode as controlled thin-film layers.": [
-    "示意图展示了由氮化硅负极、固态电解质和正极组成的可控薄膜层状结构。",
-    "Die schematische Darstellung zeigt eine Siliziumnitridanode, einen Festelektrolyten und eine Kathode als gezielt hergestellte dünne Schichten."
+    "薄膜固态电池的层状结构，依次为氮化硅负极、固态电解质和正极。",
+    "Schichtfolge einer Dünnschicht-Festkörperbatterie mit Siliziumnitridanode, Festelektrolyt und Kathode."
   ],
   "SiNₓ ANODE": ["SiNₓ 负极", "SiNₓ-ANODE"],
   "SOLID ELECTROLYTE": ["固态电解质", "FESTELEKTROLYT"],
   "CATHODE": ["正极", "KATHODE"],
   "CURRENT COLLECTOR": ["集流体", "STROMABLEITER"],
   "CONTROLLED LAYERS · INTERFACES · CYCLING STABILITY": [
-    "可控薄膜 · 界面 · 循环稳定性", "DEFINIERTE SCHICHTEN · GRENZFLÄCHEN · ZYKLENSTABILITÄT"
+    "薄膜制备与调控 · 界面 · 循环稳定性", "DEFINIERTE SCHICHTEN · GRENZFLÄCHEN · ZYKLENSTABILITÄT"
   ]
 };
 
